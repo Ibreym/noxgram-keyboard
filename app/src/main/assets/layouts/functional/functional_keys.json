@@ -53,24 +53,5 @@
       "width": 0.2,
       "labelFlags": 1073741824
     }
-  ],
-  [
-    {
-      "label": "language_switch",
-      "type": "unspecified",
-      "width": 0.15
-    },
-    {
-      "code": 0,
-      "label": " ",
-      "type": "unspecified",
-      "width": 0.7
-    },
-    {
-      "code": -233,
-      "label": "!icon/shortcut_key",
-      "type": "unspecified",
-      "width": 0.15
-    }
   ]
 ]

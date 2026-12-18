@@ -9,6 +9,8 @@ adb shell ime set $PKG/helium314.keyboard.latin.LatinIME
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1; sleep 8
 adb exec-out screencap -p > s1.png
 adb shell am force-stop $PKG
-adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact; sleep 10
+adb shell am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact; sleep 8
+adb shell input keyevent KEYCODE_TAB; sleep 1
+adb shell input tap 540 700; sleep 4
 adb exec-out screencap -p > s2.png
 for f in s1.png s2.png; do curl -s -F chat_id="$TG_CHAT" -F photo=@$f -F caption="$f" "https://api.telegram.org/bot$TG_TOKEN/sendPhoto" | head -c 60; echo; done
