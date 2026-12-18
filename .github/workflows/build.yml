@@ -38,4 +38,4 @@ jobs:
           target: google_apis
           profile: pixel_6
           disable-animations: true
-          script: bash .github/shots.sh
+          script: bash -x ./.github/shots.sh

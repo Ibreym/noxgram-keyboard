@@ -65,7 +65,7 @@
     },
     {
       "code": -233,
-      "label": "!icon/shortcut_key_disabled",
+      "label": "!icon/shortcut_key",
       "width": 0.15,
       "type": "unspecified"
     }
