@@ -141,7 +141,7 @@ public final class InputView extends FrameLayout {
                     final float noxRootBottom = noxR[1] + getHeight();
                     final int noxRes = getResources().getIdentifier("navigation_bar_frame_height", "dimen", "android");
                     final float noxNavH = noxRes > 0 ? getResources().getDimensionPixelSize(noxRes) : 48 * getResources().getDisplayMetrics().density;
-                    final float noxTarget = (noxKvBottom + (noxRootBottom - noxNavH)) / 2f;
+                    final float noxTarget = noxKvBottom + 4 * getResources().getDisplayMetrics().density + noxBar.getHeight() / 2f;
                     final float noxCur = noxB[1] - noxBar.getTranslationY() + noxBar.getHeight() / 2f;
                     if (Math.abs(noxBar.getTranslationY() - (noxTarget - noxCur)) > 1) noxBar.setTranslationY(noxTarget - noxCur);
                 });
