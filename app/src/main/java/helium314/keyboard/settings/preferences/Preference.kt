@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.preferences
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
 
@@ -74,7 +76,9 @@ fun Preference(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null)
-            IconOrImage(icon, name, 32)
+            Box(Modifier.size(30.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(7.dp)).background(noxIconColor(name)), contentAlignment = Alignment.Center) {
+                CompositionLocalProvider(LocalContentColor provides androidx.compose.ui.graphics.Color.White) { IconOrImage(icon, name, 20) }
+            }
         Column(modifier = Modifier.weight(1f)) {
             Text(text = name, style = MaterialTheme.typography.bodyLarge)
             if (description != null) {
@@ -172,4 +176,9 @@ private fun PreferencePreview() {
             }
         }
     }
+}
+
+private fun noxIconColor(name: String): androidx.compose.ui.graphics.Color {
+    val p = listOf(0xFF0A84FF, 0xFF30D158, 0xFFFF9F0A, 0xFFFF453A, 0xFFBF5AF2, 0xFF64D2FF, 0xFFFF375F, 0xFF5E5CE6, 0xFF8E8E93)
+    return androidx.compose.ui.graphics.Color(p[(name.hashCode() and 0x7fffffff) % p.size])
 }
