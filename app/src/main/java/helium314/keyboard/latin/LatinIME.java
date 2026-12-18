@@ -416,7 +416,6 @@ public class LatinIME extends InputMethodService implements
         }
 
         public void onStartInputView(final EditorInfo editorInfo, final boolean restarting) {
-        noxGlass();
             if (hasMessages(MSG_PENDING_IMS_CALLBACK)
                     && KeyboardId.Companion.equivalentEditorInfoForKeyboard(editorInfo, mAppliedEditorInfo)) {
                 // Typically this is the second onStartInputView after orientation changed.
@@ -1078,6 +1077,7 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void onComputeInsets(InputMethodService.Insets outInsets) {
+        noxGlass();
         super.onComputeInsets(outInsets);
         mKeyboardSwitcher.updateInsets(outInsets);
     

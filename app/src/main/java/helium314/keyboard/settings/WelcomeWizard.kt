@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings
+import androidx.compose.ui.draw.clip
 
 import android.content.Context
 import android.content.Intent
@@ -79,10 +80,11 @@ fun WelcomeWizard(
             }
     }
     val useWideLayout = isWideScreen()
-    val stepBackgroundColor = Color(ContextCompat.getColor(ctx, R.color.setup_step_background))
-    val textColor = Color(ContextCompat.getColor(ctx, R.color.setup_text_action))
+    val noxDark = androidx.compose.foundation.isSystemInDarkTheme()
+    val stepBackgroundColor = if (noxDark) Color(0xFF1C1C1E) else Color.White
+    val textColor = if (noxDark) Color.White else Color.Black
     val textColorDim = textColor.copy(alpha = 0.5f)
-    val titleColor = Color(ContextCompat.getColor(ctx, R.color.setup_text_title))
+    val titleColor = if (noxDark) Color.White else Color.Black
     val appName = stringResource(ctx.applicationInfo.labelRes)
     @Composable fun bigText() {
         val resource = if (step == 0) R.string.setup_welcome_title else R.string.setup_steps_title
@@ -111,7 +113,7 @@ fun WelcomeWizard(
             Text("3", color = if (step == 3) titleColor else textColorDim)
         }
         Column(Modifier
-            .background(color = stepBackgroundColor)
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)).background(color = stepBackgroundColor)
             .padding(16.dp)
         ) {
             Text(title)
@@ -120,12 +122,12 @@ fun WelcomeWizard(
         Spacer(Modifier.height(4.dp))
         Row(
             Modifier.clickable { action() }
-                .background(color = stepBackgroundColor)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)).background(color = stepBackgroundColor)
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(icon, null, Modifier.padding(end = 6.dp).size(32.dp), tint = textColor)
-            Text(actionText, Modifier.weight(1f))
+            Icon(icon, null, Modifier.padding(end = 6.dp).size(32.dp), tint = Color(0xFF0A84FF))
+            Text(actionText, Modifier.weight(1f), color = Color(0xFF0A84FF))
         }
     }
     @Composable fun steps() {
@@ -161,7 +163,7 @@ fun WelcomeWizard(
                     Spacer(Modifier.height(4.dp))
                     Row(
                         Modifier.clickable { close() }
-                            .background(color = stepBackgroundColor)
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(color = stepBackgroundColor)
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -169,9 +171,9 @@ fun WelcomeWizard(
                             painterResource(R.drawable.sym_keyboard_language_switch),
                             null,
                             Modifier.padding(end = 6.dp).size(32.dp),
-                            tint = textColor
+                            tint = Color(0xFF0A84FF)
                         )
-                        Text(stringResource(R.string.setup_step3_action), Modifier.weight(1f))
+                        Text(stringResource(R.string.setup_step3_action), Modifier.weight(1f), color = Color(0xFF0A84FF))
                     }
                 } else { // step 3
                     Step(
@@ -185,7 +187,7 @@ fun WelcomeWizard(
                     Spacer(Modifier.height(4.dp))
                     Row(
                         Modifier.clickable { finish() }
-                            .background(color = stepBackgroundColor)
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(color = stepBackgroundColor)
                             .padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -193,9 +195,9 @@ fun WelcomeWizard(
                             painterResource(R.drawable.ic_setup_check),
                             null,
                             Modifier.padding(end = 6.dp).size(32.dp),
-                            tint = textColor
+                            tint = Color(0xFF0A84FF)
                         )
-                        Text(stringResource(R.string.setup_finish_action), Modifier.weight(1f))
+                        Text(stringResource(R.string.setup_finish_action), Modifier.weight(1f), color = Color(0xFF0A84FF))
                     }
                 }
             }
@@ -236,7 +238,7 @@ fun Step0(onClick: () -> Unit) {
             .padding(top = 4.dp, start = 4.dp, end = 4.dp)
             //.background(color = MaterialTheme.colorScheme.primary)
         ) {
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(1f), color = Color(0xFF0A84FF))
             Text(
                 stringResource(R.string.setup_start_action),
                 modifier = Modifier.padding(horizontal = 16.dp)
