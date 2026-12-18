@@ -57,17 +57,20 @@
   [
     {
       "label": "language_switch",
-      "width": 0.15,
-      "type": "unspecified"
+      "type": "unspecified",
+      "width": 0.15
     },
     {
-      "type": "placeholder"
+      "code": 0,
+      "label": " ",
+      "type": "unspecified",
+      "width": 0.7
     },
     {
       "code": -233,
       "label": "!icon/shortcut_key",
-      "width": 0.15,
-      "type": "unspecified"
+      "type": "unspecified",
+      "width": 0.15
     }
   ]
 ]
