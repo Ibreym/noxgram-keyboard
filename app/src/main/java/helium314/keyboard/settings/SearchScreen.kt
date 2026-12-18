@@ -77,13 +77,13 @@ fun SearchSettingsScreen(
                     ) {
                         run {
                         val noxGroups = mutableListOf<MutableList<Any?>>()
-                        settings.forEach { s -> if (s is Int || noxGroups.isEmpty()) noxGroups.add(mutableListOf(s)) else noxGroups.last().add(s) }
+                        settings.filterNotNull().forEach { s -> if (s is Int || noxGroups.isEmpty()) noxGroups.add(mutableListOf(s)) else noxGroups.last().add(s) }
                         noxGroups.forEach { g ->
                             val head = g.first()
                             if (head is Int) PreferenceCategory(stringResource(head))
                             val items = if (head is Int) g.drop(1) else g
                             if (items.isNotEmpty()) Column(Modifier.padding(horizontal = 16.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainer)) {
-                                items.forEach { k -> SettingsActivity.settingsContainer[k as String]?.Preference() }
+                                items.forEach { k -> (k as? String)?.let { kk -> SettingsActivity.settingsContainer[kk]?.Preference() } }
                             }
                         }
                     }

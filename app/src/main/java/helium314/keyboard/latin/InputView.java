@@ -130,6 +130,12 @@ public final class InputView extends FrameLayout {
             final View noxKw = findViewById(R.id.keyboard_view_wrapper);
             if (noxKw != null && noxKw.getPaddingBottom() > 0) { noxPb += noxKw.getPaddingBottom(); noxKw.setPadding(noxKw.getPaddingLeft(), noxKw.getPaddingTop(), noxKw.getPaddingRight(), 0); }
             if (noxPb > 0) noxBar.setPadding(noxBar.getPaddingLeft(), 0, noxBar.getPaddingRight(), noxPb);
+            final android.view.WindowInsets noxWi = getRootWindowInsets();
+            int noxNav = 0;
+            if (noxWi != null) noxNav = android.os.Build.VERSION.SDK_INT >= 30
+                    ? noxWi.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom
+                    : noxWi.getSystemWindowInsetBottom();
+            noxBar.setTranslationY(-noxNav);
         }
         for (int noxI = 0; noxI < 2; noxI++) {
             final android.widget.ImageView noxBtn = findViewById(noxIds[noxI]);
