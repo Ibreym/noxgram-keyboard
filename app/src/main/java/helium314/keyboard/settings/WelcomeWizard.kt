@@ -238,7 +238,7 @@ fun Step0(onClick: () -> Unit) {
             .padding(top = 4.dp, start = 4.dp, end = 4.dp)
             //.background(color = MaterialTheme.colorScheme.primary)
         ) {
-            Spacer(Modifier.weight(1f), color = Color(0xFF0A84FF))
+            Spacer(Modifier.weight(1f))
             Text(
                 stringResource(R.string.setup_start_action),
                 modifier = Modifier.padding(horizontal = 16.dp)
