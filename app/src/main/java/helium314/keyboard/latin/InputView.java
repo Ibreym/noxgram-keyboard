@@ -141,7 +141,17 @@ public final class InputView extends FrameLayout {
                     final float noxRootBottom = noxR[1] + getHeight();
                     final int noxRes = getResources().getIdentifier("navigation_bar_frame_height", "dimen", "android");
                     final float noxNavH = noxRes > 0 ? getResources().getDimensionPixelSize(noxRes) : 48 * getResources().getDisplayMetrics().density;
-                    final float noxTarget = noxKvBottom + 4 * getResources().getDisplayMetrics().density + noxBar.getHeight() / 2f;
+                    float noxKeysBottom = noxKvBottom;
+                    if (noxKv instanceof helium314.keyboard.keyboard.KeyboardView) {
+                        final helium314.keyboard.keyboard.Keyboard noxKb = ((helium314.keyboard.keyboard.KeyboardView) noxKv).getKeyboard();
+                        if (noxKb != null) {
+                            int noxMax = 0;
+                            for (helium314.keyboard.keyboard.Key noxK : noxKb.getSortedKeys()) noxMax = Math.max(noxMax, noxK.getY() + noxK.getHeight());
+                            if (noxMax > 0) noxKeysBottom = noxA[1] + noxKv.getPaddingTop() + noxMax;
+                        }
+                    }
+                    final float noxDp = getResources().getDisplayMetrics().density;
+                    final float noxTarget = Math.min(noxKeysBottom + 35 * noxDp, noxRootBottom - noxNavH - noxBar.getHeight() / 2f);
                     final float noxCur = noxB[1] - noxBar.getTranslationY() + noxBar.getHeight() / 2f;
                     if (Math.abs(noxBar.getTranslationY() - (noxTarget - noxCur)) > 1) noxBar.setTranslationY(noxTarget - noxCur);
                 });
