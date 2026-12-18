@@ -88,7 +88,22 @@ internal class EmojiCategory(private val context: Context, private val layoutSet
         for (props in shownCategories) props.mPageCount = -1 // reset page count in case size (number of keys per row) changed
     }
 
-    fun getCategoryTabIcon(category: Category) = categoryTabIconId[category.ordinal]
+    fun getCategoryTabIcon(category: Category): Int {
+        val n = category.name.uppercase()
+        return when {
+            "RECENT" in n -> R.drawable.nox_e_recent
+            "SMIL" in n -> R.drawable.nox_e_smile
+            "PEOPLE" in n -> R.drawable.nox_e_people
+            "NATURE" in n || "ANIMAL" in n -> R.drawable.nox_e_animal
+            "FOOD" in n -> R.drawable.nox_e_food
+            "TRAVEL" in n || "PLACE" in n -> R.drawable.nox_e_travel
+            "ACTIV" in n -> R.drawable.nox_e_activity
+            "OBJECT" in n -> R.drawable.nox_e_object
+            "SYMBOL" in n -> R.drawable.nox_e_symbol
+            "FLAG" in n -> R.drawable.nox_e_flag
+            else -> categoryTabIconId[category.ordinal]
+        }
+    }
 
     fun getAccessibilityDescription(category: Category) = context.getString(category.element.descriptionResId)
 

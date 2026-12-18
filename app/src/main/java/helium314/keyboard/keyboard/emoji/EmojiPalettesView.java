@@ -502,7 +502,9 @@ public final class EmojiPalettesView extends LinearLayout
     }
 
     private boolean noxDone;
+    private android.view.View noxBoxRef;
     private void noxIos() {
+        if (noxBoxRef != null) { final int noxVv = isShown() ? android.view.View.VISIBLE : android.view.View.GONE; if (noxBoxRef.getVisibility() != noxVv) noxBoxRef.setVisibility(noxVv); }
         if (noxDone || mTabStrip == null || !(mTabStrip.getParent() instanceof android.view.ViewGroup)) return;
         final android.view.View noxBottom = findViewById(R.id.bottom_row_keyboard);
         if (noxBottom == null || noxBottom.getWidth() == 0 || !(noxBottom.getParent() instanceof android.view.ViewGroup)) return;
@@ -546,6 +548,7 @@ public final class EmojiPalettesView extends LinearLayout
             if (noxC instanceof helium314.keyboard.latin.LatinIME)
                 ((helium314.keyboard.latin.LatinIME) noxC).onCodeInput(-10050, -1, -1, false);
         });
+        noxBoxRef = noxBox;
         noxTop.addView(noxBox, noxIdx, new android.view.ViewGroup.LayoutParams(-1, noxTopLp != null && noxTopLp.height > 0 ? noxTopLp.height : -1));
         // низ: категории на месте пробела
         final android.view.ViewGroup noxBp = (android.view.ViewGroup) noxBottom.getParent();
