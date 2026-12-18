@@ -121,6 +121,16 @@ public final class InputView extends FrameLayout {
         final android.content.res.ColorStateList noxTint = android.content.res.ColorStateList.valueOf(noxNight ? 0xFFFFFFFF : 0xFF000000);
         final int[] noxIds = { R.id.nox_globe, R.id.nox_mic };
         final int[] noxCodes = { -227, -233 };
+        final View noxBar = findViewById(R.id.nox_bottom_bar);
+        if (noxBar != null) {
+            int noxPb = 0;
+            for (View noxW = noxBar.getParent() instanceof View ? (View) noxBar.getParent() : null; noxW != null && noxW != this.getParent(); noxW = noxW.getParent() instanceof View ? (View) noxW.getParent() : null) {
+                if (noxW.getPaddingBottom() > 0) { noxPb += noxW.getPaddingBottom(); noxW.setPadding(noxW.getPaddingLeft(), noxW.getPaddingTop(), noxW.getPaddingRight(), 0); }
+            }
+            final View noxKw = findViewById(R.id.keyboard_view_wrapper);
+            if (noxKw != null && noxKw.getPaddingBottom() > 0) { noxPb += noxKw.getPaddingBottom(); noxKw.setPadding(noxKw.getPaddingLeft(), noxKw.getPaddingTop(), noxKw.getPaddingRight(), 0); }
+            if (noxPb > 0) noxBar.setPadding(noxBar.getPaddingLeft(), 0, noxBar.getPaddingRight(), noxPb);
+        }
         for (int noxI = 0; noxI < 2; noxI++) {
             final android.widget.ImageView noxBtn = findViewById(noxIds[noxI]);
             if (noxBtn == null) continue;
