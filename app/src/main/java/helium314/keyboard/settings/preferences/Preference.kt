@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.preferences
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
@@ -66,10 +67,8 @@ fun Preference(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 2.dp)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
             .clickable { onClick() }
+            .drawBehind { drawLine(androidx.compose.ui.graphics.Color(0xFF38383A), androidx.compose.ui.geometry.Offset(if (icon != null) 58.dp.toPx() else 16.dp.toPx(), size.height), androidx.compose.ui.geometry.Offset(size.width, size.height), 0.5.dp.toPx()) }
             .heightIn(min = 48.dp)
             .padding(vertical = 10.dp, horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),

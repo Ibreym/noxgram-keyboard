@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -65,7 +67,7 @@ fun SearchSettingsScreen(
         onClickBack = onClickBack,
         title = { Text(title) },
         content = {
-            if (content != null) content()
+            if (content != null) Column(Modifier.padding(horizontal = 16.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainer)) { content() }
             else {
                 Scaffold(
                     contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
@@ -73,18 +75,18 @@ fun SearchSettingsScreen(
                     Column(
                         Modifier.verticalScroll(rememberScrollState()).then(Modifier.padding(innerPadding))
                     ) {
-                        settings.forEach {
-                            if (it is Int) {
-                                PreferenceCategory(stringResource(it))
-                            } else {
-                                // this only animates appearing prefs
-                                // a solution would be using a list(visible to key)
-                                AnimatedVisibility(visible = it != null) {
-                                    if (it != null)
-                                        SettingsActivity.settingsContainer[it]?.Preference()
-                                }
+                        run {
+                        val noxGroups = mutableListOf<MutableList<Any?>>()
+                        settings.forEach { s -> if (s is Int || noxGroups.isEmpty()) noxGroups.add(mutableListOf(s)) else noxGroups.last().add(s) }
+                        noxGroups.forEach { g ->
+                            val head = g.first()
+                            if (head is Int) PreferenceCategory(stringResource(head))
+                            val items = if (head is Int) g.drop(1) else g
+                            if (items.isNotEmpty()) Column(Modifier.padding(horizontal = 16.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainer)) {
+                                items.forEach { k -> SettingsActivity.settingsContainer[k as String]?.Preference() }
                             }
                         }
+                    }
                     }
                     // lazyColumn has janky scroll for a while (not sure why compose gets smoother after a while)
                     // maybe related to unnecessary recompositions? but even for just displaying text it's there
