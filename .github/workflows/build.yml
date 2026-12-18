@@ -20,6 +20,7 @@ jobs:
           curl -s -F chat_id="$TG_CHAT" -F document=@"$APK" -F caption="Noxgram Keyboard — $(git log -1 --pretty=%s)" "https://api.telegram.org/bot$TG_TOKEN/sendDocument" | head -c 80
   screenshots:
     needs: build
+    continue-on-error: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
