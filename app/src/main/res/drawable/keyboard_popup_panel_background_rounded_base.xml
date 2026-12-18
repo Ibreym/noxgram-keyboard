@@ -93,7 +93,7 @@
     <!-- Popup background -->
     <item>
         <shape>
-            <corners android:radius="6dp" />
+            <corners android:radius="10dp" />
             <solid android:color="#ffffff" />
         </shape>
     </item>

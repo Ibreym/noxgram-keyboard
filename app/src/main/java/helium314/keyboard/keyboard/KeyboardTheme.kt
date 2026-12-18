@@ -153,17 +153,17 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     else getThemeColors(THEME_LIGHT, themeStyle, context, prefs, isNight)
                 }
                 THEME_LIGHT -> DefaultColors(
-                    themeStyle,
-                    hasBorders,
-                    ContextCompat.getColor(context, R.color.gesture_trail_color_lxx_light),
-                    ContextCompat.getColor(context, R.color.keyboard_background_lxx_light_border),
-                    ContextCompat.getColor(context, R.color.key_background_normal_lxx_light_border),
-                    ContextCompat.getColor(context, R.color.key_background_functional_lxx_light_border),
-                    ContextCompat.getColor(context, R.color.key_background_normal_lxx_light_border),
-                    ContextCompat.getColor(context, R.color.key_text_color_lxx_light),
-                    ContextCompat.getColor(context, R.color.key_hint_letter_color_lxx_light),
-                    keyboardBackground = backgroundImage
-                )
+                themeStyle,
+                hasBorders,
+                "#ABB0BA".toColorInt(),
+                "#D1D3D9".toColorInt(),
+                "#FFFFFF".toColorInt(),
+                "#ABB0BA".toColorInt(),
+                "#FFFFFF".toColorInt(),
+                "#000000".toColorInt(),
+                "#8A8A8E".toColorInt(),
+                keyboardBackground = backgroundImage
+            )
                 THEME_DARK -> DefaultColors(
                     themeStyle,
                     hasBorders,
