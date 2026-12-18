@@ -130,12 +130,22 @@ public final class InputView extends FrameLayout {
             final View noxKw = findViewById(R.id.keyboard_view_wrapper);
             if (noxKw != null && noxKw.getPaddingBottom() > 0) { noxPb += noxKw.getPaddingBottom(); noxKw.setPadding(noxKw.getPaddingLeft(), noxKw.getPaddingTop(), noxKw.getPaddingRight(), 0); }
             if (noxPb > 0) noxBar.setPadding(noxBar.getPaddingLeft(), 0, noxBar.getPaddingRight(), noxPb);
-            final android.view.WindowInsets noxWi = getRootWindowInsets();
-            int noxNav = 0;
-            if (noxWi != null) noxNav = android.os.Build.VERSION.SDK_INT >= 30
-                    ? noxWi.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom
-                    : noxWi.getSystemWindowInsetBottom();
-            noxBar.setTranslationY(-noxNav);
+            if (noxBar.getTag() == null) {
+                noxBar.setTag("nox");
+                final View noxKv = findViewById(R.id.keyboard_view);
+                getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+                    if (noxKv == null || noxBar.getHeight() == 0) return;
+                    final int[] noxA = new int[2], noxB = new int[2], noxR = new int[2];
+                    noxKv.getLocationInWindow(noxA); noxBar.getLocationInWindow(noxB); getLocationInWindow(noxR);
+                    final float noxKvBottom = noxA[1] + noxKv.getHeight();
+                    final float noxRootBottom = noxR[1] + getHeight();
+                    final int noxRes = getResources().getIdentifier("navigation_bar_frame_height", "dimen", "android");
+                    final float noxNavH = noxRes > 0 ? getResources().getDimensionPixelSize(noxRes) : 48 * getResources().getDisplayMetrics().density;
+                    final float noxTarget = (noxKvBottom + (noxRootBottom - noxNavH)) / 2f;
+                    final float noxCur = noxB[1] - noxBar.getTranslationY() + noxBar.getHeight() / 2f;
+                    if (Math.abs(noxBar.getTranslationY() - (noxTarget - noxCur)) > 1) noxBar.setTranslationY(noxTarget - noxCur);
+                });
+            }
         }
         for (int noxI = 0; noxI < 2; noxI++) {
             final android.widget.ImageView noxBtn = findViewById(noxIds[noxI]);
