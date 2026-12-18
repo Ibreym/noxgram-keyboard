@@ -134,7 +134,10 @@ public final class InputView extends FrameLayout {
                 noxBar.setTag("nox");
                 final View noxKv = findViewById(R.id.keyboard_view);
                 getViewTreeObserver().addOnGlobalLayoutListener(() -> {
-                    if (noxKv == null || noxBar.getHeight() == 0) return;
+                    if (noxKv == null) return;
+                    final int noxVis = noxKv.isShown() ? View.VISIBLE : View.GONE;
+                    if (noxBar.getVisibility() != noxVis) { noxBar.setVisibility(noxVis); return; }
+                    if (noxBar.getHeight() == 0) return;
                     final int[] noxA = new int[2], noxB = new int[2], noxR = new int[2];
                     noxKv.getLocationInWindow(noxA); noxBar.getLocationInWindow(noxB); getLocationInWindow(noxR);
                     final float noxKvBottom = noxA[1] + noxKv.getHeight();
