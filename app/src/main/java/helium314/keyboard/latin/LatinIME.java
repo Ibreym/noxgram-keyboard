@@ -416,6 +416,7 @@ public class LatinIME extends InputMethodService implements
         }
 
         public void onStartInputView(final EditorInfo editorInfo, final boolean restarting) {
+        noxGlass();
             if (hasMessages(MSG_PENDING_IMS_CALLBACK)
                     && KeyboardId.Companion.equivalentEditorInfoForKeyboard(editorInfo, mAppliedEditorInfo)) {
                 // Typically this is the second onStartInputView after orientation changed.
@@ -1645,5 +1646,14 @@ public class LatinIME extends InputMethodService implements
         }
         GestureDataGatheringSettings.INSTANCE.showEndNotificationIfNecessary(this); // will do nothing for a long time
         mInputLogic.setFacilitator(mDictionaryFacilitator);
+    }
+
+    private void noxGlass() {
+        try {
+            final android.view.Window noxW = getWindow().getWindow();
+            if (noxW == null) return;
+            noxW.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+            noxW.setFormat(android.graphics.PixelFormat.TRANSLUCENT);
+        } catch (Exception noxE) { }
     }
 }

@@ -559,7 +559,7 @@ public final class EmojiPalettesView extends LinearLayout
         noxFrame.addView(noxBottom, new android.widget.FrameLayout.LayoutParams(-1, -2));
         final android.widget.HorizontalScrollView noxHs = new android.widget.HorizontalScrollView(noxCtx);
         noxHs.setHorizontalScrollBarEnabled(false);
-        noxHs.setBackgroundColor(noxNight ? 0xFF1C1C1C : 0xFFD1D3D9);
+        noxHs.setBackgroundColor(noxNight ? 0xD91C1C1C : 0xD9D1D3D9);
         noxHs.addView(mTabStrip, new android.widget.FrameLayout.LayoutParams(-2, -1));
         final android.widget.FrameLayout.LayoutParams noxHlp = new android.widget.FrameLayout.LayoutParams(-1, -1);
         noxHlp.leftMargin = (int) (noxBottom.getWidth() * 0.16f);
