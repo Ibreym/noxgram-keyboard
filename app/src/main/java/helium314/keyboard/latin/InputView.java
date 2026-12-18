@@ -117,6 +117,25 @@ public final class InputView extends FrameLayout {
             }
         });
         noxFrame.setClipToOutline(true);
+        final boolean noxNight = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        final android.content.res.ColorStateList noxTint = android.content.res.ColorStateList.valueOf(noxNight ? 0xFFFFFFFF : 0xFF000000);
+        final int[] noxIds = { R.id.nox_globe, R.id.nox_mic };
+        final int[] noxCodes = { -227, -233 };
+        for (int i = 0; i < 2; i++) {
+            final android.widget.ImageView b = findViewById(noxIds[i]);
+            if (b == null) continue;
+            b.setImageTintList(noxTint);
+            final int code = noxCodes[i];
+            b.setOnClickListener(v -> {
+                android.content.Context c = getContext();
+                while (c instanceof android.content.ContextWrapper && !(c instanceof LatinIME))
+                    c = ((android.content.ContextWrapper) c).getBaseContext();
+                if (c instanceof LatinIME) {
+                    v.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
+                    ((LatinIME) c).onCodeInput(code, -1, -1, false);
+                }
+            });
+        }
 
         // Work around inset application being unreliable
         requestApplyInsets();
