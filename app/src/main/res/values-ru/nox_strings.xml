@@ -8,7 +8,7 @@
     <string name="nox_ios_sounds_summary">Разные звуки для букв, удаления и служебных клавиш</string>
     <string name="nox_back">Назад</string>
     <string name="nox_choose_two_languages">Выберите два языка или больше, чтобы переключаться между ними</string>
-    <string name="app_slogan" tools:ignore="ExtraTranslation">Клавиатура в стиле iPhone. Основана на HeliBoard (GPL-3.0).</string>
+    <string name="app_slogan" tools:ignore="ExtraTranslation">Клавиатура в стиле iPhone.</string>
     <string name="nox_load_colors_message">Выберите файл с цветами.</string>
     <string name="nox_add_layout_message">Выберите файл раскладки в подходящем формате.</string>
     <string name="nox_bg_transparency">Прозрачность фона клавиатуры</string>
@@ -16,4 +16,8 @@
     <string name="nox_blur">Размытие за клавиатурой</string>
     <string name="nox_blur_summary">Android 12+. Видно при прозрачном фоне; в режиме энергосбережения система может его отключать</string>
     <string name="nox_welcome_subtitle">Клавиатура в стиле iPhone для Android</string>
+    <string name="nox_developer">Разработчик</string>
+    <string name="nox_developer_summary">Пожелания к улучшению</string>
+    <string name="nox_updates">Обновления</string>
+    <string name="nox_updates_summary">utgram.ru/ifrosty</string>
 </resources>

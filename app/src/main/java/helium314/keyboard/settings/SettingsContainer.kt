@@ -75,6 +75,8 @@ object SettingsWithoutKey {
     const val LICENSE = "license"
     const val HIDDEN_FEATURES = "hidden_features"
     const val GITHUB = "github"
+    const val NOX_DEVELOPER = "nox_developer"
+    const val NOX_UPDATES = "nox_updates"
     const val GITHUB_WIKI = "github_wiki"
     const val COMMUNITY_LINKS = "community_links"
     const val SAVE_LOG = "save_log"

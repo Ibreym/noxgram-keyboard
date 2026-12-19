@@ -72,6 +72,6 @@
 
     <string name="english_ime_name" translatable="false">iFrosty</string>
     <!-- App slogan-->
-    <string name="app_slogan" translatable="false">iPhone-style keyboard. Based on HeliBoard (GPL-3.0).</string>
+    <string name="app_slogan" translatable="false">iPhone-style keyboard.</string>
 
 </resources>

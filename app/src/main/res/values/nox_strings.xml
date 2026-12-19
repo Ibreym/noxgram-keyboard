@@ -16,4 +16,8 @@
     <string name="nox_blur">Blur behind the keyboard</string>
     <string name="nox_blur_summary">Android 12+. Works when the background is transparent; may be off in battery saver</string>
     <string name="nox_welcome_subtitle">iPhone-style keyboard for Android</string>
+    <string name="nox_developer">Developer</string>
+    <string name="nox_developer_summary">Suggestions for improvement</string>
+    <string name="nox_updates">Updates</string>
+    <string name="nox_updates_summary">utgram.ru/ifrosty</string>
 </resources>

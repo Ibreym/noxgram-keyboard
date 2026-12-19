@@ -55,6 +55,8 @@ fun AboutScreen(
         SettingsWithoutKey.APP,
         SettingsWithoutKey.VERSION,
         SettingsWithoutKey.LICENSE,
+        SettingsWithoutKey.NOX_DEVELOPER,
+        SettingsWithoutKey.NOX_UPDATES,
         SettingsWithoutKey.GITHUB,
         SettingsWithoutKey.SAVE_LOG,
     )
@@ -158,6 +160,24 @@ fun createAboutSettings(context: Context) = listOf(
             icon = R.drawable.ic_settings_about_community
         )
      },
+    Setting(context, SettingsWithoutKey.NOX_DEVELOPER, R.string.nox_developer, R.string.nox_developer_summary) {
+        val ctx = LocalContext.current
+        Preference(
+            name = it.title,
+            description = it.description,
+            onClick = { ctx.startActivity(Intent(Intent.ACTION_VIEW, "https://t.me/ibreym".toUri())) },
+            icon = R.drawable.ic_settings_about_community
+        )
+    },
+    Setting(context, SettingsWithoutKey.NOX_UPDATES, R.string.nox_updates, R.string.nox_updates_summary) {
+        val ctx = LocalContext.current
+        Preference(
+            name = it.title,
+            description = it.description,
+            onClick = { ctx.startActivity(Intent(Intent.ACTION_VIEW, "https://utgram.ru/ifrosty".toUri())) },
+            icon = R.drawable.ic_settings_about_wiki
+        )
+    },
     Setting(context, SettingsWithoutKey.GITHUB, R.string.about_github_link) {
         val ctx = LocalContext.current
         Preference(

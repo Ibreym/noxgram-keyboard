@@ -125,7 +125,7 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
                             }
                         }
                     else if (showWelcomeWizard) {
-                        WelcomeWizard(close = { showWelcomeWizard = false }, finish = this::finish)
+                        WelcomeWizard(close = { showWelcomeWizard = false }, finish = { showWelcomeWizard = false }) // «Готово» ведёт в настройки
                     } else {
                         SettingsNavHost(onClickBack = { this.finish() }, startDestination = intent?.getStringExtra(EXTRA_NOX_SCREEN))
                         if (crashReports.isNotEmpty()) {

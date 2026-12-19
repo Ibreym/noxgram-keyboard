@@ -129,7 +129,11 @@ fun WelcomeWizard(
             Spacer(Modifier.height(28.dp))
 
             if (step == 0) {
-                KeyboardPreview(dark)
+                Image(
+                    painterResource(R.drawable.ifrosty_preview), null,
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)),
+                    contentScale = androidx.compose.ui.layout.ContentScale.FillWidth
+                )
                 Spacer(Modifier.height(32.dp))
                 PrimaryButton(stringResource(R.string.setup_start_action)) { step = 1 }
             } else {
@@ -224,51 +228,6 @@ private fun StepCard(number: Int, title: String, text: String, c: WizardColors) 
             Text(title, color = c.text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(6.dp))
             Text(text, color = c.textDim, fontSize = 15.sp, lineHeight = 20.sp)
-        }
-    }
-}
-
-/** Картинка нашей клавиатуры (цвета как у тем iFrosty), вместо старой чужой картинки */
-@Composable
-private fun KeyboardPreview(dark: Boolean) {
-    val bg = if (dark) Color(0xFF1C1C1C) else Color(0xFFD1D3D9)
-    val key = if (dark) Color(0xFF3B3B3B) else Color.White
-    val fn = if (dark) Color(0xFF2A2A2A) else Color(0xFFABB0BA)
-    val label = if (dark) Color.White else Color.Black
-    val ru = java.util.Locale.getDefault().language in setOf("ru", "uk", "be", "kk")
-    val rows = if (ru) listOf("йцукенгшщзх", "фывапролджэ", "ячсмитьбю")
-               else listOf("qwertyuiop", "asdfghjkl", "zxcvbnm")
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(bg)
-            .padding(horizontal = 4.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp)
-    ) {
-        @Composable
-        fun Key(text: String, weight: Float, color: Color = key, size: Int = 15) {
-            Box(
-                Modifier.weight(weight).padding(horizontal = 2.dp).height(34.dp)
-                    .clip(RoundedCornerShape(6.dp)).background(color),
-                contentAlignment = Alignment.Center
-            ) { Text(text, color = label, fontSize = size.sp) }
-        }
-        Row(Modifier.fillMaxWidth()) { rows[0].forEach { Key(it.toString(), 1f) } }
-        Row(Modifier.fillMaxWidth().padding(horizontal = if (ru) 0.dp else 14.dp)) { rows[1].forEach { Key(it.toString(), 1f) } }
-        Row(Modifier.fillMaxWidth()) {
-            Key("⇧", 1.4f, fn)
-            Spacer(Modifier.width(if (ru) 0.dp else 8.dp))
-            rows[2].forEach { Key(it.toString(), 1f) }
-            Spacer(Modifier.width(if (ru) 0.dp else 8.dp))
-            Key("⌫", 1.4f, fn)
-        }
-        Row(Modifier.fillMaxWidth()) {
-            Key("123", 1.3f, fn, 13)
-            Key("☺", 1.1f, fn)
-            Key(if (ru) "пробел" else "space", 5f, key, 13)
-            Key(if (ru) "Ввод" else "return", 2f, fn, 13)
-        }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("🌐", fontSize = 18.sp, color = label)
-            Text("🎙", fontSize = 18.sp, color = label)
         }
     }
 }
