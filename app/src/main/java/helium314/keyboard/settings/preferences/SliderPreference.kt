@@ -44,8 +44,7 @@ fun <T: Number> SliderPreference(
         name = name,
         onClick = { showDialog = true },
         modifier = modifier,
-        description = description(initialValue)
-    )
+    ) { NoxValue(description(initialValue)) }
     if (showDialog)
         SliderDialog(
             onDismissRequest = { showDialog = false },

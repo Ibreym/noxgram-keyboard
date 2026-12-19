@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -21,7 +22,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
+import helium314.keyboard.nox.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -76,7 +77,7 @@ fun Preference(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null)
-            Box(Modifier.size(30.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(7.dp)).background(noxIconColor(name)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(30.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(7.dp)).background(noxIconColor(icon, name)), contentAlignment = Alignment.Center) {
                 CompositionLocalProvider(LocalContentColor provides androidx.compose.ui.graphics.Color.White) { IconOrImage(icon, name, 20) }
             }
         Column(modifier = Modifier.weight(1f)) {
@@ -178,7 +179,41 @@ private fun PreferencePreview() {
     }
 }
 
-private fun noxIconColor(name: String): androidx.compose.ui.graphics.Color {
-    val p = listOf(0xFF0A84FF, 0xFF30D158, 0xFFFF9F0A, 0xFFFF453A, 0xFFBF5AF2, 0xFF64D2FF, 0xFFFF375F, 0xFF5E5CE6, 0xFF8E8E93)
-    return androidx.compose.ui.graphics.Color(p[(name.hashCode() and 0x7fffffff) % p.size])
+/** Noxgram: цвет плитки иконки по смыслу пункта, как в настройках iPhone */
+private fun noxIconColor(@DrawableRes icon: Int, name: String): androidx.compose.ui.graphics.Color {
+    val c = when (icon) {
+        R.drawable.ic_settings_languages -> 0xFF0A84FF        // синий
+        R.drawable.ic_settings_preferences -> 0xFF8E8E93      // серый (как «Основные»)
+        R.drawable.ic_settings_appearance -> 0xFF5E5CE6       // индиго (как «Экран и яркость»)
+        R.drawable.ic_settings_toolbar -> 0xFFFF9F0A          // оранжевый
+        R.drawable.ic_settings_gesture -> 0xFFBF5AF2          // фиолетовый
+        R.drawable.ic_settings_correction -> 0xFF30D158       // зелёный
+        R.drawable.ic_settings_layout -> 0xFFFF375F           // розовый
+        R.drawable.ic_settings_advanced -> 0xFF636366         // тёмно-серый
+        R.drawable.ic_settings_about, R.drawable.ic_settings_about_version -> 0xFF0A84FF
+        R.drawable.ic_settings_about_license -> 0xFF64D2FF
+        R.drawable.ic_settings_about_github, R.drawable.ic_settings_about_community -> 0xFF1C1C1E
+        R.drawable.ic_settings_about_log -> 0xFFFF453A
+        else -> {
+            val p = listOf(0xFF0A84FF, 0xFF30D158, 0xFFFF9F0A, 0xFFFF453A, 0xFFBF5AF2, 0xFF64D2FF, 0xFFFF375F, 0xFF5E5CE6, 0xFF8E8E93)
+            p[(name.hashCode() and 0x7fffffff) % p.size]
+        }
+    }
+    return androidx.compose.ui.graphics.Color(c)
+}
+
+/** Noxgram: значение справа серым + шеврон «›», как в настройках iPhone */
+@Composable
+fun RowScope.NoxValue(value: String?) {
+    if (!value.isNullOrEmpty())
+        Text(
+            text = value,
+            modifier = Modifier.weight(1f, fill = false).widthIn(max = 180.dp),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            textAlign = androidx.compose.ui.text.style.TextAlign.End,
+        )
+    helium314.keyboard.latin.utils.NextScreenIcon()
 }

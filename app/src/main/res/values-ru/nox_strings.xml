@@ -6,4 +6,5 @@
     <string name="nox_text_replacement_summary">Сокращение → фраза, для всех языков</string>
     <string name="nox_ios_sounds">Звуки как на iPhone</string>
     <string name="nox_ios_sounds_summary">Разные звуки для букв, удаления и служебных клавиш</string>
+    <string name="nox_back">Назад</string>
 </resources>

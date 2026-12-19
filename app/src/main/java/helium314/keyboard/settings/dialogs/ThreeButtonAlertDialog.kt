@@ -5,7 +5,15 @@
  */
 package helium314.keyboard.settings.dialogs
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -56,54 +64,86 @@ fun ThreeButtonAlertDialog(
             modifier = modifier.widthIn(min = 280.dp, max = 560.dp),
             propagateMinConstraints = true
         ) {
+            // Noxgram: оформление как у алертов iPhone — заголовок по центру,
+            // кнопки во всю ширину, разделённые тонкими линиями
             Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surface,
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 contentColor = contentColorFor(MaterialTheme.colorScheme.surface),
             ) {
-                Column(modifier = Modifier.padding(
-                    start = if (reducePadding) 8.dp else 16.dp,
-                    end = if (reducePadding) 8.dp else 16.dp,
-                    top = if (reducePadding) 8.dp else 16.dp,
-                    bottom = if (reducePadding) 2.dp else 6.dp
-                )) {
-                    title?.let {
-                        CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.titleMedium) {
-                            Box(Modifier.padding(PaddingValues(bottom = if (reducePadding) 4.dp else 16.dp))) {
-                                title()
-                            }
-                        }
-                    }
-                    content?.let {
-                        CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.bodyMedium) {
-                            if (scrollContent) {
-                                val scrollState = rememberScrollState()
-                                Box(Modifier
-                                    .weight(weight = 1f, fill = false)
-                                    .padding(bottom = if (reducePadding) 2.dp else 8.dp)
-                                    .verticalScroll(scrollState)
-                                ) {
-                                    content()
-                                }
-                            } else {
-                                Box(Modifier.weight(weight = 1f, fill = false).padding(bottom = if (reducePadding) 2.dp else 8.dp)) {
-                                    content()
+                Column {
+                    Column(modifier = Modifier.padding(
+                        start = if (reducePadding) 8.dp else 16.dp,
+                        end = if (reducePadding) 8.dp else 16.dp,
+                        top = if (reducePadding) 12.dp else 20.dp,
+                    ).weight(1f, fill = false)) {
+                        title?.let {
+                            CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.titleMedium.copy(
+                                fontSize = 17.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)) {
+                                Box(Modifier.fillMaxWidth().padding(PaddingValues(bottom = if (reducePadding) 6.dp else 12.dp)),
+                                    contentAlignment = Alignment.Center) {
+                                    title()
                                 }
                             }
                         }
+                        content?.let {
+                            CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.bodyMedium) {
+                                if (scrollContent) {
+                                    val scrollState = rememberScrollState()
+                                    Box(Modifier
+                                        .weight(weight = 1f, fill = false)
+                                        .padding(bottom = if (reducePadding) 8.dp else 16.dp)
+                                        .verticalScroll(scrollState)
+                                    ) {
+                                        content()
+                                    }
+                                } else {
+                                    Box(Modifier.weight(weight = 1f, fill = false).padding(bottom = if (reducePadding) 8.dp else 16.dp)) {
+                                        content()
+                                    }
+                                }
+                            }
+                        }
                     }
-                    FlowRow(horizontalArrangement = Arrangement.End) {
-                        if (neutralButtonText != null)
-                            TextButton(
-                                onClick = onNeutral
-                            ) { Text(neutralButtonText) }
-                        Spacer(Modifier.weight(1f))
-                        TextButton(onClick = onDismissRequest) { Text(cancelButtonText) }
-                        if (confirmButtonText != null)
-                            TextButton(
-                                enabled = checkOk(),
-                                onClick = { onConfirmed(); onDismissRequest() },
-                            ) { Text(confirmButtonText) }
+                    val line = MaterialTheme.colorScheme.outlineVariant
+                    val blue = MaterialTheme.colorScheme.primary
+                    @Composable
+                    fun NoxButton(text: String, bold: Boolean, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+                        Box(
+                            modifier
+                                .heightIn(min = 44.dp)
+                                .clickable(enabled = enabled, onClick = onClick)
+                                .padding(horizontal = 8.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text,
+                                color = if (enabled) blue else blue.copy(alpha = 0.35f),
+                                fontSize = 17.sp,
+                                fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Normal,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                maxLines = 2,
+                            )
+                        }
+                    }
+                    androidx.compose.material3.HorizontalDivider(thickness = 0.5.dp, color = line)
+                    if (neutralButtonText != null) {
+                        // три кнопки — столбиком, как на iPhone
+                        if (confirmButtonText != null) {
+                            NoxButton(confirmButtonText, true, checkOk(), Modifier.fillMaxWidth()) { onConfirmed(); onDismissRequest() }
+                            androidx.compose.material3.HorizontalDivider(thickness = 0.5.dp, color = line)
+                        }
+                        NoxButton(neutralButtonText, false, true, Modifier.fillMaxWidth(), onNeutral)
+                        androidx.compose.material3.HorizontalDivider(thickness = 0.5.dp, color = line)
+                        NoxButton(cancelButtonText, false, true, Modifier.fillMaxWidth(), onDismissRequest)
+                    } else {
+                        Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min)) {
+                            NoxButton(cancelButtonText, false, true, Modifier.weight(1f), onDismissRequest)
+                            if (confirmButtonText != null) {
+                                androidx.compose.material3.VerticalDivider(thickness = 0.5.dp, color = line)
+                                NoxButton(confirmButtonText, true, checkOk(), Modifier.weight(1f)) { onConfirmed(); onDismissRequest() }
+                            }
+                        }
                     }
                 }
             }

@@ -2,7 +2,7 @@
 package helium314.keyboard.settings.preferences
 
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Switch
+import helium314.keyboard.nox.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,7 +58,7 @@ fun ReorderSwitchPreference(setting: Setting, default: String) {
                     val actualText = if (text != item.name.lowercase()) text
                         else item.name.lowercase().getStringResourceOrName("popup_keys_", ctx)
                     Text(actualText, Modifier.weight(1f))
-                    Switch(colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = androidx.compose.ui.graphics.Color(0xFF34C759), checkedThumbColor = androidx.compose.ui.graphics.Color.White, checkedBorderColor = androidx.compose.ui.graphics.Color.Transparent, uncheckedTrackColor = androidx.compose.ui.graphics.Color(0xFF39393D), uncheckedThumbColor = androidx.compose.ui.graphics.Color.White, uncheckedBorderColor = androidx.compose.ui.graphics.Color.Transparent), checked = checked,
+                    Switch(checked = checked,
                         onCheckedChange = { item.state = it; checked = it }
                     )
                 }

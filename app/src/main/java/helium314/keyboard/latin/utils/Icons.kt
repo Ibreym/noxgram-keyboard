@@ -2,7 +2,17 @@
 package helium314.keyboard.latin.utils
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -18,11 +28,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import helium314.keyboard.latin.R
 
+/** Noxgram: серый шеврон «›», как в настройках iPhone */
 @Composable
 fun NextScreenIcon() {
     Icon(
-        painterResource(R.drawable.ic_arrow_left), null,
-        if (LocalLayoutDirection.current == LayoutDirection.Ltr) Modifier.scale(-1f, 1f) else Modifier
+        painterResource(R.drawable.nox_chevron_right), null,
+        Modifier.size(15.dp),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
     )
 }
 
@@ -64,13 +76,24 @@ fun ExpandButton(enabled: Boolean = true, onClick: () -> Unit) {
     }
 }
 
+/** Noxgram: «‹ Назад» синим, как на iPhone */
 @Composable
 fun BackButton(onClick: () -> Unit) {
-    IconButton(onClick = onClick) {
+    val blue = MaterialTheme.colorScheme.primary
+    Row(
+        Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick)
+            .padding(start = 4.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Icon(
-            painterResource(R.drawable.ic_arrow_back),
-            stringResource(R.string.spoken_description_action_previous)
+            painterResource(R.drawable.nox_chevron_left),
+            stringResource(R.string.spoken_description_action_previous),
+            Modifier.size(22.dp),
+            tint = blue
         )
+        Text(stringResource(R.string.nox_back), color = blue, fontSize = 17.sp)
     }
 }
 

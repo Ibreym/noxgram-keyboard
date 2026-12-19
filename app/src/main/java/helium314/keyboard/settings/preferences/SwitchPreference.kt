@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.preferences
 
-import androidx.compose.material3.Switch
+import helium314.keyboard.nox.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -72,7 +72,7 @@ fun SwitchPreference(
         modifier = modifier,
         description = description
     ) {
-        Switch(colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = androidx.compose.ui.graphics.Color(0xFF34C759), checkedThumbColor = androidx.compose.ui.graphics.Color.White, checkedBorderColor = androidx.compose.ui.graphics.Color.Transparent, uncheckedTrackColor = androidx.compose.ui.graphics.Color(0xFF39393D), uncheckedThumbColor = androidx.compose.ui.graphics.Color.White, uncheckedBorderColor = androidx.compose.ui.graphics.Color.Transparent), checked = value,
+        Switch(checked = value,
             onCheckedChange = { switched(it) },
         )
     }

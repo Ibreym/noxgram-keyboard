@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings
 import androidx.compose.foundation.background
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.draw.clip
 
 import androidx.activity.compose.BackHandler
@@ -128,9 +129,12 @@ fun <T: Any?> SearchScreen(
     // keyboard in unexpected situations such as going back from another screen, which is rather annoying
     var searchText by remember { mutableStateOf(TextFieldValue()) }
     var showSearch by remember { mutableStateOf(false) }
+    // Noxgram: большой заголовок, который сжимается при прокрутке, как на iPhone
+    val noxScroll = androidx.compose.material3.TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
     { innerPadding ->
-        Column(Modifier.fillMaxSize().padding(innerPadding)) {
+        Column(Modifier.fillMaxSize().padding(innerPadding)
+            .then(Modifier.nestedScroll(noxScroll.nestedScrollConnection))) {
 
             fun setShowSearch(value: Boolean) {
                 showSearch = value
@@ -141,12 +145,17 @@ fun <T: Any?> SearchScreen(
                 else onClickBack()
             }
             Surface(
-                color = MaterialTheme.colorScheme.surfaceContainer,
+                color = MaterialTheme.colorScheme.background,
             ) {
                 Column {
-                    TopAppBar(
+                    androidx.compose.material3.LargeTopAppBar(
                         title = title,
                         windowInsets = WindowInsets(0),
+                        scrollBehavior = noxScroll,
+                        colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.background,
+                            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        ),
                         navigationIcon = {
                             BackButton {
                                 if (showSearch) setShowSearch(false)

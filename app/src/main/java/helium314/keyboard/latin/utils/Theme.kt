@@ -13,31 +13,39 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import helium314.keyboard.latin.R
 
 @Composable
 fun Theme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val material3 = Typography()
-    val colorScheme = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        if (dark) iosDark()
-        else iosLight()
-    } else {
-        // todo (later): more colors
-        if (dark) darkColorScheme(
-            primary = colorResource(R.color.accent),
-        )
-        else lightColorScheme(
-            primary = colorResource(R.color.accent)
-        )
-    }
+    // Noxgram: цвета и шрифты как в настройках iPhone на всех версиях Android
+    val colorScheme = if (dark) iosDark() else iosLight()
+    val inter = androidx.compose.ui.text.font.FontFamily(
+        androidx.compose.ui.text.font.Font(R.font.nox_inter_regular, FontWeight.Normal),
+        androidx.compose.ui.text.font.Font(R.font.nox_inter_semibold, FontWeight.SemiBold),
+        androidx.compose.ui.text.font.Font(R.font.nox_inter_semibold, FontWeight.Bold),
+    )
+    val base = Typography()
+    fun androidx.compose.ui.text.TextStyle.i() = copy(fontFamily = inter)
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography(
-            titleLarge = material3.titleLarge.copy(fontWeight = FontWeight.Bold),
-            titleMedium = material3.titleMedium.copy(fontWeight = FontWeight.Bold),
-            titleSmall = material3.titleSmall.copy(fontWeight = FontWeight.Bold)
+            displayLarge = base.displayLarge.i(), displayMedium = base.displayMedium.i(), displaySmall = base.displaySmall.i(),
+            // большой заголовок экрана (34 pt на iPhone)
+            headlineLarge = base.headlineLarge.i().copy(fontSize = 34.sp, lineHeight = 41.sp, fontWeight = FontWeight.Bold),
+            headlineMedium = base.headlineMedium.i().copy(fontSize = 32.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold),
+            headlineSmall = base.headlineSmall.i().copy(fontWeight = FontWeight.SemiBold),
+            // заголовок свёрнутой панели (17 pt semibold)
+            titleLarge = base.titleLarge.i().copy(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
+            titleMedium = base.titleMedium.i().copy(fontWeight = FontWeight.SemiBold),
+            titleSmall = base.titleSmall.i().copy(fontWeight = FontWeight.SemiBold),
+            bodyLarge = base.bodyLarge.i().copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.2).sp),
+            bodyMedium = base.bodyMedium.i().copy(fontSize = 15.sp, lineHeight = 20.sp),
+            bodySmall = base.bodySmall.i().copy(fontSize = 13.sp, lineHeight = 18.sp),
+            labelLarge = base.labelLarge.i().copy(fontSize = 17.sp),
+            labelMedium = base.labelMedium.i().copy(fontSize = 13.sp),
+            labelSmall = base.labelSmall.i(),
         ),
-        //shapes = Shapes(),
         content = content
     )
 }

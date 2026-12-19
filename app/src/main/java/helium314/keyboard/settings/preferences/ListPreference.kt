@@ -26,11 +26,11 @@ fun <T: Any> ListPreference(
     var showDialog by rememberSaveable { mutableStateOf(false) }
     val prefs = LocalContext.current.prefs()
     val selected = items.firstOrNull { it.second == getPrefOfType(prefs, setting.key, default) }
+    // Noxgram: значение справа серым и шеврон, как в настройках iPhone
     Preference(
         name = setting.title,
-        description = selected?.first,
         onClick = { showDialog = true }
-    )
+    ) { NoxValue(selected?.first) }
     if (showDialog) {
         ListPickerDialog(
             onDismissRequest = { showDialog = false },
