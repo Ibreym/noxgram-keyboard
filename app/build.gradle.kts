@@ -134,6 +134,7 @@ android {
 
 dependencies {
     // androidx
+    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2") // Noxgram: системное размытие за клавиатурой
     implementation("androidx.core:core-ktx:1.17.0") // 1.18.0 requires minSdk 23
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation("androidx.autofill:autofill:1.3.0")

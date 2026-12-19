@@ -13,4 +13,6 @@
     <string name="nox_add_layout_message">Select a layout file in a compatible format.</string>
     <string name="nox_bg_transparency">Keyboard background transparency</string>
     <string name="nox_bg_transparency_summary">0% — solid, 100% — fully transparent</string>
+    <string name="nox_blur">Blur behind the keyboard</string>
+    <string name="nox_blur_summary">Android 12+. Works when the background is transparent; may be off in battery saver</string>
 </resources>

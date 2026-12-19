@@ -36,6 +36,7 @@ object NoxKeyboardFrame {
             }
         }
         frame.clipToOutline = true
+        NoxBlur.attach(frame) // размытие за клавиатурой (Android 12+), если включено
         // тонкая светлая кромка по скруглённому верху, как на iPhone
         if (android.os.Build.VERSION.SDK_INT >= 23)
             frame.foreground = TopRimDrawable(NoxIos.isKeyboardDark(root.context), root.resources.displayMetrics.density)

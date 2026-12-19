@@ -148,7 +148,9 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
         /** Noxgram: прозрачность фона клавиатуры из ползунка (0 — непрозрачный, 1 — полностью прозрачный) */
         private fun noxBg(color: Int, prefs: SharedPreferences, image: android.graphics.drawable.Drawable?): Int {
             if (image != null) return color
-            val t = prefs.getFloat(Settings.PREF_NOX_BG_TRANSPARENCY, Defaults.PREF_NOX_BG_TRANSPARENCY).coerceIn(0f, 1f)
+            var t = prefs.getFloat(Settings.PREF_NOX_BG_TRANSPARENCY, Defaults.PREF_NOX_BG_TRANSPARENCY).coerceIn(0f, 1f)
+            // с размытием и нулевой прозрачностью размытия не было бы видно — берём умеренную
+            if (t <= 0f && Build.VERSION.SDK_INT >= 31 && prefs.getBoolean(Settings.PREF_NOX_BLUR, Defaults.PREF_NOX_BLUR)) t = 0.3f
             if (t <= 0f) return color
             return ((255 * (1f - t)).roundToInt() shl 24) or (color and 0xFFFFFF)
         }

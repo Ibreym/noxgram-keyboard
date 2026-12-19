@@ -69,6 +69,7 @@ fun AppearanceScreen(
         if (dayNightMode) Settings.PREF_THEME_COLORS_NIGHT else null,
         Settings.PREF_NAVBAR_COLOR,
         Settings.PREF_NOX_BG_TRANSPARENCY,
+        if (Build.VERSION.SDK_INT >= 31) Settings.PREF_NOX_BLUR else null,
         SettingsWithoutKey.BACKGROUND_IMAGE,
         SettingsWithoutKey.BACKGROUND_IMAGE_LANDSCAPE,
         R.string.settings_category_miscellaneous,
@@ -318,6 +319,9 @@ fun createAppearanceSettings(context: Context) = listOf(
             range = 0f..1f,
             description = { "${(100 * it).roundToInt()}%" }
         ) { KeyboardSwitcher.getInstance().setThemeNeedsReload() }
+    },
+    Setting(context, Settings.PREF_NOX_BLUR, R.string.nox_blur, R.string.nox_blur_summary) {
+        SwitchPreference(it, Defaults.PREF_NOX_BLUR) { KeyboardSwitcher.getInstance().setThemeNeedsReload() }
     },
     Setting(context, Settings.PREF_FONT_SCALE, R.string.prefs_font_scale) { setting ->
         SliderPreference(
