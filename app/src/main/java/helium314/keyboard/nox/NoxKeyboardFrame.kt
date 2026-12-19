@@ -52,6 +52,26 @@ object NoxKeyboardFrame {
         }
     }
 
+    /**
+     * Прозрачное окно клавиатуры (видно приложение за скруглёнными углами и полупрозрачным фоном)
+     * и верхняя граница клавиатуры для приложений по фактической рамке.
+     */
+    @JvmStatic
+    fun computeInsets(window: android.view.Window?, outInsets: android.inputmethodservice.InputMethodService.Insets) {
+        if (window == null) return
+        try {
+            window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0))
+            window.setFormat(android.graphics.PixelFormat.TRANSLUCENT)
+            val frame = window.decorView.findViewById<View>(R.id.main_keyboard_frame)
+            if (frame != null && frame.isShown) {
+                val loc = IntArray(2)
+                frame.getLocationInWindow(loc)
+                outInsets.contentTopInsets = loc[1]
+                outInsets.visibleTopInsets = loc[1]
+            }
+        } catch (_: Exception) { }
+    }
+
     private fun sendCode(v: View, code: Int) {
         val ime = NoxIos.ime(v.context) ?: return
         v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)

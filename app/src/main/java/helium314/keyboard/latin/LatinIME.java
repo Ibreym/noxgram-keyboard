@@ -1077,19 +1077,10 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void onComputeInsets(InputMethodService.Insets outInsets) {
-        noxGlass();
         super.onComputeInsets(outInsets);
         mKeyboardSwitcher.updateInsets(outInsets);
-    
-        try {
-            final android.view.View noxF = getWindow().getWindow().getDecorView().findViewById(R.id.main_keyboard_frame);
-            if (noxF != null && noxF.isShown()) {
-                final int[] noxL = new int[2];
-                noxF.getLocationInWindow(noxL);
-                outInsets.contentTopInsets = noxL[1];
-                outInsets.visibleTopInsets = noxL[1];
-            }
-        } catch (Exception noxE) { }
+        // Noxgram: прозрачное окно и точная верхняя граница клавиатуры (под скруглённой рамкой видно приложение)
+        helium314.keyboard.nox.NoxKeyboardFrame.computeInsets(getWindow().getWindow(), outInsets);
     }
 
     public void startShowingInputView(final boolean needsToLoadKeyboard) {
@@ -1646,14 +1637,5 @@ public class LatinIME extends InputMethodService implements
         }
         GestureDataGatheringSettings.INSTANCE.showEndNotificationIfNecessary(this); // will do nothing for a long time
         mInputLogic.setFacilitator(mDictionaryFacilitator);
-    }
-
-    private void noxGlass() {
-        try {
-            final android.view.Window noxW = getWindow().getWindow();
-            if (noxW == null) return;
-            noxW.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
-            noxW.setFormat(android.graphics.PixelFormat.TRANSLUCENT);
-        } catch (Exception noxE) { }
     }
 }
