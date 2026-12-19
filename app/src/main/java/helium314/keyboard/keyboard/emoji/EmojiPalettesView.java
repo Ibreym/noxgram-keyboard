@@ -127,8 +127,10 @@ public final class EmojiPalettesView extends LinearLayout
             holder.mCategoryId = getItemId(position);
             var recyclerView = getRecyclerView(holder.itemView);
             mViews.put(position, recyclerView);
-            helium314.keyboard.nox.NoxEmoji.decorate(recyclerView, mEmojiCategory.getAccessibilityDescription(
-                    EmojiCategory.Category.getEntries().get((int) holder.mCategoryId)));
+            final int noxCat = (int) holder.mCategoryId;
+            final String noxTitle = helium314.keyboard.nox.NoxIos.emojiCategory(noxCat, null);
+            helium314.keyboard.nox.NoxEmoji.decorate(recyclerView, noxTitle != null ? noxTitle
+                    : mEmojiCategory.getAccessibilityDescription(EmojiCategory.Category.getEntries().get(noxCat)));
             recyclerView.setAdapter(new EmojiPalettesAdapter(
                 mEmojiCategory,
                 EmojiCategory.Category.getEntries().get((int) holder.mCategoryId),

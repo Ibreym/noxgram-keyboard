@@ -86,6 +86,30 @@ object NoxIos {
         return row[t.ordinal]
     }
 
+    // порядок как в EmojiCategory.Category: недавние, смайлы, люди, природа, еда, путешествия,
+    // занятия, предметы, символы, флаги, эмотиконы
+    private val emojiCategories: Map<String, Array<String>> = mapOf(
+        "ru" to arrayOf("Часто используемые", "Смайлы", "Люди", "Животные и природа", "Еда и напитки", "Путешествия и места", "Занятия", "Предметы", "Символы", "Флаги", "Эмотиконы"),
+        "uk" to arrayOf("Часто вживані", "Смайли", "Люди", "Тварини і природа", "Їжа і напої", "Подорожі й місця", "Заняття", "Предмети", "Символи", "Прапори", "Емотикони"),
+        "be" to arrayOf("Часта ўжываныя", "Смайлы", "Людзі", "Жывёлы і прырода", "Ежа і напоі", "Падарожжы і месцы", "Заняткі", "Прадметы", "Сімвалы", "Сцягі", "Эматыконы"),
+        "kk" to arrayOf("Жиі қолданылатын", "Смайлдар", "Адамдар", "Жануарлар мен табиғат", "Тағам мен сусын", "Саяхат және орындар", "Әрекеттер", "Заттар", "Таңбалар", "Жалаулар", "Эмотикондар"),
+        "en" to arrayOf("Frequently Used", "Smileys", "People", "Animals & Nature", "Food & Drink", "Travel & Places", "Activities", "Objects", "Symbols", "Flags", "Emoticons"),
+        "de" to arrayOf("Häufig benutzt", "Smileys", "Personen", "Tiere & Natur", "Essen & Trinken", "Reisen & Orte", "Aktivitäten", "Objekte", "Symbole", "Flaggen", "Emoticons"),
+        "fr" to arrayOf("Fréquemment utilisés", "Smileys", "Personnes", "Animaux et nature", "Nourriture et boissons", "Voyages et lieux", "Activités", "Objets", "Symboles", "Drapeaux", "Émoticônes"),
+        "es" to arrayOf("Usados con frecuencia", "Emoticonos", "Personas", "Animales y naturaleza", "Comida y bebida", "Viajes y lugares", "Actividades", "Objetos", "Símbolos", "Banderas", "Emoticonos de texto"),
+        "it" to arrayOf("Usate di frequente", "Faccine", "Persone", "Animali e natura", "Cibo e bevande", "Viaggi e luoghi", "Attività", "Oggetti", "Simboli", "Bandiere", "Emoticon"),
+        "pt" to arrayOf("Usados frequentemente", "Smileys", "Pessoas", "Animais e natureza", "Comida e bebida", "Viagens e lugares", "Atividades", "Objetos", "Símbolos", "Bandeiras", "Emoticons"),
+        "pl" to arrayOf("Często używane", "Buźki", "Ludzie", "Zwierzęta i natura", "Jedzenie i picie", "Podróże i miejsca", "Aktywności", "Przedmioty", "Symbole", "Flagi", "Emotikony"),
+        "tr" to arrayOf("Sık Kullanılanlar", "Suratlar", "İnsanlar", "Hayvanlar ve Doğa", "Yiyecek ve İçecek", "Seyahat ve Yerler", "Etkinlikler", "Nesneler", "Semboller", "Bayraklar", "İfadeler"),
+    )
+
+    /** Название категории эмодзи на языке раскладки, null — если неизвестно. */
+    @JvmStatic
+    fun emojiCategory(index: Int, locale: Locale? = null): String? {
+        val lang = (locale ?: currentLocale()).language
+        return (emojiCategories[lang] ?: emojiCategories["en"]!!).getOrNull(index)
+    }
+
     /** Подпись клавиши действия, как на iPhone: слово вместо значка. */
     @JvmStatic
     fun actionLabel(imeAction: Int, locale: Locale?): String = text(

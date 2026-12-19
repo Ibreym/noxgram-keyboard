@@ -101,12 +101,15 @@ object NoxKeyboardFrame {
         bar.tag = TAG_DONE
         val kv = root.findViewById<View>(R.id.keyboard_view) ?: return
         root.viewTreeObserver.addOnGlobalLayoutListener {
-            val vis = if (kv.isShown) View.VISIBLE else View.INVISIBLE
+            // глобус и микрофон видны и на клавишах, и в эмодзи (как на iPhone)
+            val emoji = root.findViewById<View>(R.id.emoji_pager)
+            val vis = if (kv.isShown || emoji?.isShown == true) View.VISIBLE else View.INVISIBLE
             if (bar.visibility != vis) {
                 bar.visibility = vis
                 return@addOnGlobalLayoutListener
             }
-            if (bar.height == 0) return@addOnGlobalLayoutListener
+            // положение считаем по клавиатуре; в эмодзи панель остаётся там же
+            if (bar.height == 0 || !kv.isShown) return@addOnGlobalLayoutListener
             val a = IntArray(2); val b = IntArray(2); val r = IntArray(2)
             kv.getLocationInWindow(a); bar.getLocationInWindow(b); root.getLocationInWindow(r)
             val res = root.resources

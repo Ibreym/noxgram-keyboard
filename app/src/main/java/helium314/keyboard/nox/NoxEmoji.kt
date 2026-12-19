@@ -81,16 +81,31 @@ class NoxEmoji(private val root: ViewGroup) {
         val bIdx = bottomParent.indexOfChild(bottom)
         val bLp = bottom.layoutParams
         bottomParent.removeView(bottom)
-        val frame = FrameLayout(ctx)
+        val side = (bottom.width * 0.16f).toInt()
+        // Вкладки лежат поверх нижнего ряда (ABC, пробел, ⌫). Пробел под ними не рисуем, чтобы
+        // фон под вкладками был тот же полупрозрачный фон клавиатуры, без второго слоя.
+        val frame = object : FrameLayout(ctx) {
+            override fun drawChild(canvas: Canvas, child: View, drawingTime: Long): Boolean {
+                if (child !== bottom) return super.drawChild(canvas, child, drawingTime)
+                canvas.save()
+                if (android.os.Build.VERSION.SDK_INT >= 26)
+                    canvas.clipOutRect(side, 0, width - side, height)
+                else
+                    @Suppress("DEPRECATION")
+                    canvas.clipRect(side.toFloat(), 0f, (width - side).toFloat(), height.toFloat(), android.graphics.Region.Op.DIFFERENCE)
+                val r = super.drawChild(canvas, child, drawingTime)
+                canvas.restore()
+                return r
+            }
+        }
         frame.addView(bottom, FrameLayout.LayoutParams(-1, -2))
         val hs = HorizontalScrollView(ctx).apply {
             isHorizontalScrollBarEnabled = false
-            setBackgroundColor(if (dark) 0xD9202020.toInt() else 0xD9D1D3D9.toInt())
             addView(tabStrip, FrameLayout.LayoutParams(-2, -1))
         }
         val hLp = FrameLayout.LayoutParams(-1, -1).apply {
-            leftMargin = (bottom.width * 0.16f).toInt()
-            rightMargin = (bottom.width * 0.16f).toInt()
+            leftMargin = side
+            rightMargin = side
         }
         frame.addView(hs, hLp)
         bottomParent.addView(frame, bIdx, bLp)

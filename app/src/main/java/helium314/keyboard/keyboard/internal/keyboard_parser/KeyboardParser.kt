@@ -178,7 +178,14 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             }
 
             // re-scale total width, or add spacers (or do nothing if totalWidth is near 1)
-            if (totalWidth < 0.9999f) { // add spacers
+            val stretchSymbols = totalWidth < 0.9999f && keys.isNotEmpty()
+                    && (params.mId.element == KeyboardElement.SYMBOLS || params.mId.element == KeyboardElement.SYMBOLS_SHIFTED)
+            if (stretchSymbols) {
+                // Noxgram: как на iPhone — в символах клавиши ряда растягиваются, без пустых промежутков
+                val scale = (1f - (totalWidth - keys.sumOf { it.mWidth })) / keys.sumOf { it.mWidth }
+                keys.forEach { it.mWidth *= scale }
+                keysInRows.add(ArrayList(allKeys))
+            } else if (totalWidth < 0.9999f) { // add spacers
                 val spacerWidth = (1f - totalWidth) / 2
                 val paramsRow = ArrayList<KeyParams>(functionalKeysLeft + KeyParams.newSpacer(params, spacerWidth) + keys +
                         KeyParams.newSpacer(params, spacerWidth) + functionalKeysRight)
