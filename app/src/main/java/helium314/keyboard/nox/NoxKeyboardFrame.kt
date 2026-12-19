@@ -87,6 +87,15 @@ object NoxKeyboardFrame {
                 frame.getLocationInWindow(loc)
                 outInsets.contentTopInsets = loc[1]
                 outInsets.visibleTopInsets = loc[1]
+                // зона касаний считается без нижней панели (глобус/микрофон) и начиналась ниже —
+                // верхняя полоса (подсказки, вставка из буфера) не нажималась. Тянем её до верха рамки.
+                if (outInsets.touchableInsets == android.inputmethodservice.InputMethodService.Insets.TOUCHABLE_INSETS_REGION) {
+                    val b = outInsets.touchableRegion.bounds
+                    if (b.top > loc[1]) {
+                        b.top = loc[1]
+                        outInsets.touchableRegion.set(b)
+                    }
+                }
             }
         } catch (_: Exception) { }
     }
