@@ -385,7 +385,7 @@ public class KeyboardView extends View {
 
         // Draw key label.
         final Keyboard keyboard = getKeyboard();
-        final Drawable icon = noxEmojiIcon(key, (keyboard == null) ? null
+        final Drawable icon = noxIcon(key, (keyboard == null) ? null
                 : key.getIcon(keyboard.mIconsSet, params.mAnimAlpha), params.mAnimAlpha);
         float labelX = centerX;
         float labelBaseline = centerY;
@@ -642,25 +642,44 @@ public class KeyboardView extends View {
         freeOffscreenBuffer();
     }
 
-    // Noxgram: свой смайлик на клавише, отдельный для тёмной и светлой темы, без перекраски
-    private Drawable mNoxEmojiIcon;
-    private Boolean mNoxEmojiDark;
+    // Noxgram: свои иконки (смайлик, шифт, удаление), отдельные для тёмной и светлой темы, без перекраски
+    private final java.util.HashMap<String, Drawable> mNoxIcons = new java.util.HashMap<>();
+    private Boolean mNoxIconsDark;
 
-    private Drawable noxEmojiIcon(Key key, Drawable icon, int alpha) {
-        if (icon == null || key.getCode() != KeyCode.EMOJI || !helium314.keyboard.nox.NoxIos.enabled()) return icon;
-        final boolean dark = helium314.keyboard.nox.NoxIos.isKeyboardDark(getContext());
-        if (mNoxEmojiIcon == null || mNoxEmojiDark == null || mNoxEmojiDark != dark) {
-            mNoxEmojiIcon = androidx.core.content.ContextCompat.getDrawable(getContext(),
-                    dark ? R.drawable.nox_key_emoji_dark : R.drawable.nox_key_emoji_light).mutate();
-            mNoxEmojiIcon.setBounds(0, 0, mNoxEmojiIcon.getIntrinsicWidth(), mNoxEmojiIcon.getIntrinsicHeight());
-            mNoxEmojiDark = dark;
+    private static int noxIconRes(String name, boolean dark) {
+        if (name == null) return 0;
+        switch (name) {
+            case "emoji_normal_key": case "emoji": return dark ? R.drawable.nox_key_emoji_dark : R.drawable.nox_key_emoji_light;
+            case "shift_key": return dark ? R.drawable.nox_shift_dark : R.drawable.nox_shift_light;
+            case "shift_key_shifted": return dark ? R.drawable.nox_shifted_dark : R.drawable.nox_shifted_light;
+            case "shift_key_locked": return dark ? R.drawable.nox_shift_lock_dark : R.drawable.nox_shift_lock_light;
+            case "delete_key": return dark ? R.drawable.nox_delete_dark : R.drawable.nox_delete_light;
+            default: return 0;
         }
-        mNoxEmojiIcon.setAlpha(alpha);
-        return mNoxEmojiIcon;
+    }
+
+    private Drawable noxIcon(Key key, Drawable icon, int alpha) {
+        if (icon == null || this instanceof PopupKeysKeyboardView || !helium314.keyboard.nox.NoxIos.enabled()) return icon;
+        String name = key.getIconName();
+        if (name == null) return icon;
+        name = name.toLowerCase(java.util.Locale.US);
+        if (key.getCode() == KeyCode.EMOJI) name = "emoji";
+        final boolean dark = helium314.keyboard.nox.NoxIos.isKeyboardDark(getContext());
+        final int res = noxIconRes(name, dark);
+        if (res == 0) return icon;
+        if (mNoxIconsDark == null || mNoxIconsDark != dark) { mNoxIcons.clear(); mNoxIconsDark = dark; }
+        Drawable d = mNoxIcons.get(name);
+        if (d == null) {
+            d = androidx.core.content.ContextCompat.getDrawable(getContext(), res).mutate();
+            d.setBounds(0, 0, d.getIntrinsicWidth(), d.getIntrinsicHeight());
+            mNoxIcons.put(name, d);
+        }
+        d.setAlpha(alpha);
+        return d;
     }
 
     private void setKeyIconColor(Key key, Drawable icon, Keyboard keyboard) {
-        if (icon == mNoxEmojiIcon && icon != null) { icon.clearColorFilter(); return; }
+        if (icon != null && mNoxIcons.containsValue(icon)) { icon.clearColorFilter(); return; }
         if (key.hasActionKeyBackground()) {
             mColors.setColor(icon, ColorType.ACTION_KEY_ICON);
         } else if (key.isShift() && keyboard != null) {
