@@ -30,6 +30,7 @@ public final class AudioAndHapticFeedbackManager {
     private SettingsValues mSettingsValues;
     private boolean mSoundOn;
     private boolean mDoNotDisturb;
+    private Context mContext;
 
     private static final AudioAndHapticFeedbackManager sInstance =
             new AudioAndHapticFeedbackManager();
@@ -49,6 +50,8 @@ public final class AudioAndHapticFeedbackManager {
     private void initInternal(final Context context) {
         mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         mVibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
+        mContext = context.getApplicationContext();
+        try { helium314.keyboard.nox.NoxSounds.preload(mContext); } catch (Exception ignored) { }
     }
 
     public void performHapticAndAudioFeedback(
@@ -89,6 +92,9 @@ public final class AudioAndHapticFeedbackManager {
         if (hapticEvent != HapticEvent.KEY_PRESS) {
             return;
         }
+        // Noxgram: свои звуки буквы / удаление / служебные, как на iPhone
+        if (mContext != null && helium314.keyboard.nox.NoxSounds.play(mContext, code, mSettingsValues.mKeypressSoundVolume))
+            return;
         final int sound = switch (code) {
             case KeyCode.DELETE -> AudioManager.FX_KEYPRESS_DELETE;
             case Constants.CODE_ENTER -> AudioManager.FX_KEYPRESS_RETURN;

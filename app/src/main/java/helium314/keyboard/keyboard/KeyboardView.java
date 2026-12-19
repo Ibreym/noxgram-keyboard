@@ -343,7 +343,8 @@ public class KeyboardView extends View {
                     mKeyBackground, mFunctionalKeyBackground, mSpacebarBackground, mActionKeyBackground);
             onDrawKeyBackground(key, canvas, background);
         }
-        onDrawKeyTopVisuals(key, canvas, paint, params);
+        // Noxgram: в режиме трекпада буквы скрываются, как на iPhone
+        if (!sNoxTrackpad) onDrawKeyTopVisuals(key, canvas, paint, params);
 
         canvas.translate(-keyDrawX, -keyDrawY);
     }
@@ -604,6 +605,9 @@ public class KeyboardView extends View {
      * draws the cached buffer.
      * @see #invalidateKey(Key)
      */
+    /** Noxgram: режим трекпада (удержание пробела) — клавиши без надписей */
+    public static boolean sNoxTrackpad = false;
+
     public void invalidateAllKeys() {
         mInvalidatedKeys.clear();
         mInvalidateAllKeys = true;

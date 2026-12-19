@@ -59,6 +59,7 @@ fun TextCorrectionScreen(
     val suggestionsEnabled = suggestionsVisible && prefs.getBoolean(Settings.PREF_SHOW_SUGGESTIONS, Defaults.PREF_SHOW_SUGGESTIONS)
     val gestureEnabled = JniUtils.sHaveGestureLib && prefs.getBoolean(Settings.PREF_GESTURE_INPUT, Defaults.PREF_GESTURE_INPUT)
     val items = listOf(
+        "nox_text_replacement",
         SettingsWithoutKey.EDIT_PERSONAL_DICTIONARY,
         R.string.settings_category_correction,
         Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE,
@@ -69,6 +70,7 @@ fun TextCorrectionScreen(
         if (autocorrectEnabled) Settings.PREF_AUTO_CORRECT_CONFIDENCE else null,
         if (autocorrectEnabled) Settings.PREF_BACKSPACE_REVERTS_AUTOCORRECT else null,
         Settings.PREF_AUTO_CAP,
+        helium314.keyboard.nox.NoxPunctuation.PREF,
         R.string.settings_category_space,
         Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD,
         Settings.PREF_AUTOSPACE_AFTER_PUNCTUATION,
@@ -105,6 +107,14 @@ fun TextCorrectionScreen(
 }
 
 fun createCorrectionSettings(context: Context) = listOf(
+    // Noxgram: «Замена текста», как на iPhone — сокращения личного словаря для всех языков
+    Setting(context, "nox_text_replacement", R.string.nox_text_replacement, R.string.nox_text_replacement_summary) {
+        Preference(
+            name = stringResource(R.string.nox_text_replacement),
+            description = stringResource(R.string.nox_text_replacement_summary),
+            onClick = { SettingsDestination.navigateTo(SettingsDestination.PersonalDictionary) },
+        ) { NextScreenIcon() }
+    },
     Setting(context, SettingsWithoutKey.EDIT_PERSONAL_DICTIONARY, R.string.edit_personal_dictionary) {
         Preference(
             name = stringResource(R.string.edit_personal_dictionary),
@@ -159,6 +169,11 @@ fun createCorrectionSettings(context: Context) = listOf(
         R.string.auto_cap, R.string.auto_cap_summary
     ) {
         SwitchPreference(it, Defaults.PREF_AUTO_CAP)
+    },
+    Setting(context, helium314.keyboard.nox.NoxPunctuation.PREF,
+        R.string.nox_smart_punctuation, R.string.nox_smart_punctuation_summary
+    ) {
+        SwitchPreference(it, helium314.keyboard.nox.NoxPunctuation.DEFAULT)
     },
     Setting(context, Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD,
         R.string.use_double_space_period, R.string.use_double_space_period_summary

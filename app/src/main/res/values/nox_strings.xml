@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Noxgram Keyboard: strings for iOS-style features -->
+<resources>
+    <string name="nox_smart_punctuation">Smart punctuation</string>
+    <string name="nox_smart_punctuation_summary">Typographic quotes, -- to em dash, ... to ellipsis</string>
+    <string name="nox_text_replacement">Text replacement</string>
+    <string name="nox_text_replacement_summary">Shortcut → phrase, for all languages</string>
+    <string name="nox_ios_sounds">iPhone-style sounds</string>
+    <string name="nox_ios_sounds_summary">Different sounds for letters, delete and modifier keys</string>
+</resources>

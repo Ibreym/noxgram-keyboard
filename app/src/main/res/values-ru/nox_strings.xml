@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nox_smart_punctuation">Умная пунктуация</string>
+    <string name="nox_smart_punctuation_summary">Кавычки «ёлочки», -- в тире, ... в многоточие</string>
+    <string name="nox_text_replacement">Замена текста</string>
+    <string name="nox_text_replacement_summary">Сокращение → фраза, для всех языков</string>
+    <string name="nox_ios_sounds">Звуки как на iPhone</string>
+    <string name="nox_ios_sounds_summary">Разные звуки для букв, удаления и служебных клавиш</string>
+</resources>
