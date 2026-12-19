@@ -385,8 +385,8 @@ public class KeyboardView extends View {
 
         // Draw key label.
         final Keyboard keyboard = getKeyboard();
-        final Drawable icon = (keyboard == null) ? null
-                : key.getIcon(keyboard.mIconsSet, params.mAnimAlpha);
+        final Drawable icon = noxEmojiIcon(key, (keyboard == null) ? null
+                : key.getIcon(keyboard.mIconsSet, params.mAnimAlpha), params.mAnimAlpha);
         float labelX = centerX;
         float labelBaseline = centerY;
         final String label = key.getLabel();
@@ -642,7 +642,25 @@ public class KeyboardView extends View {
         freeOffscreenBuffer();
     }
 
+    // Noxgram: свой смайлик на клавише, отдельный для тёмной и светлой темы, без перекраски
+    private Drawable mNoxEmojiIcon;
+    private Boolean mNoxEmojiDark;
+
+    private Drawable noxEmojiIcon(Key key, Drawable icon, int alpha) {
+        if (icon == null || key.getCode() != KeyCode.EMOJI || !helium314.keyboard.nox.NoxIos.enabled()) return icon;
+        final boolean dark = helium314.keyboard.nox.NoxIos.isKeyboardDark(getContext());
+        if (mNoxEmojiIcon == null || mNoxEmojiDark == null || mNoxEmojiDark != dark) {
+            mNoxEmojiIcon = androidx.core.content.ContextCompat.getDrawable(getContext(),
+                    dark ? R.drawable.nox_key_emoji_dark : R.drawable.nox_key_emoji_light).mutate();
+            mNoxEmojiIcon.setBounds(0, 0, mNoxEmojiIcon.getIntrinsicWidth(), mNoxEmojiIcon.getIntrinsicHeight());
+            mNoxEmojiDark = dark;
+        }
+        mNoxEmojiIcon.setAlpha(alpha);
+        return mNoxEmojiIcon;
+    }
+
     private void setKeyIconColor(Key key, Drawable icon, Keyboard keyboard) {
+        if (icon == mNoxEmojiIcon && icon != null) { icon.clearColorFilter(); return; }
         if (key.hasActionKeyBackground()) {
             mColors.setColor(icon, ColorType.ACTION_KEY_ICON);
         } else if (key.isShift() && keyboard != null) {

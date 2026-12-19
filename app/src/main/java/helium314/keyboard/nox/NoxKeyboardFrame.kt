@@ -46,7 +46,9 @@ object NoxKeyboardFrame {
         if (bar != null) setupBar(root, bar)
 
         root.findViewById<ImageView>(R.id.nox_globe)?.let { globe ->
-            globe.imageTintList = tint
+            // свои иконки глобуса: отдельно для тёмной и светлой темы
+            globe.imageTintList = null
+            globe.setImageResource(if (dark) R.drawable.nox_globe_dark else R.drawable.nox_globe_light)
             globe.setOnClickListener { v ->
                 // один язык — переключать нечего: открываем выбор языков и подсказываем
                 val count = try { helium314.keyboard.latin.utils.SubtypeSettings.getEnabledSubtypes(true).size } catch (_: Exception) { 2 }
