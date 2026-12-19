@@ -183,7 +183,7 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
     override fun onCustomRequest(request: KeyboardActionListener.CustomAction) = when (request) {
         KeyboardActionListener.CustomAction.SHOW_INPUT_METHOD_PICKER -> latinIME.showInputPickerDialog()
         KeyboardActionListener.CustomAction.TOUCHPAD_ON -> {
-            if (helium314.keyboard.nox.NoxSuggestions.enabled()) {
+            if (helium314.keyboard.nox.NoxIos.enabled()) {
                 KeyboardView.sNoxTrackpad = true
                 keyboardSwitcher.mainKeyboardView?.invalidateAllKeys()
             } else keyboardSwitcher.mainKeyboardView?.alpha = 0.5f

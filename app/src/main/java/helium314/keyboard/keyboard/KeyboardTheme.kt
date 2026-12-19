@@ -152,34 +152,30 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) DynamicColors(context, themeStyle, hasBorders, backgroundImage)
                     else getThemeColors(THEME_LIGHT, themeStyle, context, prefs, isNight)
                 }
-                // Noxgram: цвета клавиатуры iPhone. Акцент синий (клавиша «найти/перейти»),
-                // буквенные клавиши светлее служебных в обеих темах.
+                // Noxgram: светлая тема как на iPhone — светло-серый полупрозрачный фон,
+                // все клавиши (и служебные, и «ввод») белые, текст и значки чёрные
                 THEME_LIGHT -> DefaultColors(
                     themeStyle,
                     hasBorders,
-                    "#007AFF".toColorInt(), // accent
-                    "#D9D1D3D9".toColorInt(), // background
-                    "#FFFFFF".toColorInt(), // letter keys
-                    "#ABB0BA".toColorInt(), // functional keys
-                    "#FFFFFF".toColorInt(), // space bar
-                    "#000000".toColorInt(), // key text
-                    "#8A8A8E".toColorInt(), // hint text
-                    spaceBarText = "#000000".toColorInt(),
-                    gesture = "#8A8A8E".toColorInt(),
+                    "#FFFFFF".toColorInt(), // accent: клавиша действия
+                    "#D9D3D6DC".toColorInt(), // фон
+                    "#FFFFFF".toColorInt(), // буквы
+                    "#FFFFFF".toColorInt(), // служебные
+                    "#FFFFFF".toColorInt(), // пробел
+                    "#000000".toColorInt(), // текст
+                    "#8A8A8E".toColorInt(), // подсказки
                     keyboardBackground = backgroundImage
                 )
                 THEME_DARK -> DefaultColors(
                     themeStyle,
                     hasBorders,
-                    "#0A84FF".toColorInt(), // accent
-                    "#D9202020".toColorInt(), // background
-                    "#6B6B6B".toColorInt(), // letter keys
-                    "#454545".toColorInt(), // functional keys
-                    "#6B6B6B".toColorInt(), // space bar
-                    "#FFFFFF".toColorInt(), // key text
-                    "#A0A0A5".toColorInt(), // hint text
-                    spaceBarText = "#FFFFFF".toColorInt(),
-                    gesture = "#A0A0A5".toColorInt(),
+                    "#3B3B3B".toColorInt(),
+                    "#D91C1C1C".toColorInt(),
+                    "#3B3B3B".toColorInt(),
+                    "#3B3B3B".toColorInt(),
+                    "#3B3B3B".toColorInt(),
+                    ContextCompat.getColor(context, R.color.key_text_color_lxx_dark),
+                    ContextCompat.getColor(context, R.color.key_hint_letter_color_lxx_dark),
                     keyboardBackground = backgroundImage
                 )
                 THEME_HOLO_WHITE -> DefaultColors(

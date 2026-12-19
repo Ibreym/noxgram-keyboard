@@ -76,10 +76,6 @@ public class KeyPreviewView extends TextView {
         if (background == null) {
             return;
         }
-        // Noxgram: у капли нет собственной ширины, текст всегда помещается в шапку
-        if (background instanceof helium314.keyboard.nox.NoxBalloonDrawable) {
-            return;
-        }
         background.getPadding(mBackgroundPadding);
         final int maxWidth = background.getIntrinsicWidth() - mBackgroundPadding.left
                 - mBackgroundPadding.right;

@@ -389,8 +389,6 @@ class DefaultColors (
     /** further brightened or darkened variant of [adjustedBackground] */
     private val doubleAdjustedBackground: Int
     private val adjustedSuggestionText = brightenOrDarken(suggestionText, true)
-    /** Noxgram: iOS-оформление (стиль Rounded с рамками клавиш) */
-    private val noxIos = hasKeyBorders && themeStyle == helium314.keyboard.keyboard.KeyboardTheme.STYLE_ROUNDED
 
     private val backgroundFilter = colorFilter(background)
     private val adjustedBackgroundFilter: ColorFilter
@@ -423,9 +421,7 @@ class DefaultColors (
             adjustedBackground = darken(background)
             doubleAdjustedBackground = darken(adjustedBackground)
         }
-        // Noxgram: в меню долгого нажатия выбранный символ подсвечивается синим, фон как у клавиши
-        adjustedBackgroundStateList = if (noxIos) pressedStateList(accent, keyBackground)
-            else pressedStateList(doubleAdjustedBackground, adjustedBackground)
+        adjustedBackgroundStateList = pressedStateList(doubleAdjustedBackground, adjustedBackground)
 
         val stripBackground: Int
         val pressedStripElementBackground: Int
@@ -452,15 +448,7 @@ class DefaultColors (
         }
 
         adjustedBackgroundFilter = colorFilter(adjustedBackground)
-        if (hasKeyBorders && themeStyle == helium314.keyboard.keyboard.KeyboardTheme.STYLE_ROUNDED) {
-            // Noxgram: нажатия как на iPhone — буквенная клавиша темнеет до цвета служебной,
-            // служебная светлеет до цвета буквенной, пробел — до цвета служебной.
-            backgroundStateList = pressedStateList(brightenOrDarken(background, true), background)
-            keyStateList = pressedStateList(functionalKey, keyBackground)
-            functionalKeyStateList = pressedStateList(keyBackground, functionalKey)
-            actionKeyStateList = pressedStateList(keyBackground, accent)
-            spaceBarStateList = pressedStateList(functionalKey, spaceBar)
-        } else if (hasKeyBorders) {
+        if (hasKeyBorders) {
             backgroundStateList = pressedStateList(brightenOrDarken(background, true), background)
             keyStateList = if (themeStyle == STYLE_HOLO) pressedStateList(keyBackground, keyBackground)
                 else pressedStateList(brightenOrDarken(keyBackground, true), keyBackground)
@@ -482,7 +470,7 @@ class DefaultColors (
         actionKeyIconColorFilter = when {
             themeStyle == STYLE_HOLO -> keyTextFilter
             // the white icon may not have enough contrast, and can't be adjusted by the user
-            isBrightColor(accent) -> colorFilter(Color.DKGRAY)
+            isBrightColor(accent) -> keyTextFilter // Noxgram: чёрный значок на белой клавише
             else -> null
         }
     }
@@ -491,8 +479,7 @@ class DefaultColors (
         TOOL_BAR_KEY_ENABLED_BACKGROUND, EMOJI_CATEGORY_SELECTED, ACTION_KEY_BACKGROUND, CLIPBOARD_PIN -> accent
         SHIFT_KEY_ICON -> if (accentShiftedIcon) accent else keyText
         AUTOFILL_BACKGROUND_CHIP -> if (themeStyle == STYLE_MATERIAL && !hasKeyBorders) background else adjustedBackground
-        POPUP_KEYS_BACKGROUND, KEY_PREVIEW_BACKGROUND -> if (noxIos) keyBackground else adjustedBackground
-        GESTURE_PREVIEW, MORE_SUGGESTIONS_BACKGROUND -> adjustedBackground
+        GESTURE_PREVIEW, POPUP_KEYS_BACKGROUND, MORE_SUGGESTIONS_BACKGROUND, KEY_PREVIEW_BACKGROUND -> adjustedBackground
         TOOL_BAR_EXPAND_KEY_BACKGROUND, CLIPBOARD_SUGGESTION_BACKGROUND -> doubleAdjustedBackground
         GESTURE_TRAIL -> gesture
         KEY_TEXT, REMOVE_SUGGESTION_ICON, FUNCTIONAL_KEY_TEXT, KEY_ICON, EMOJI_KEY_TEXT,
@@ -508,7 +495,7 @@ class DefaultColors (
         NAVIGATION_BAR -> navBar
         SUGGESTION_AUTO_CORRECT, EMOJI_CATEGORY, TOOL_BAR_KEY, TOOL_BAR_EXPAND_KEY, ONE_HANDED_MODE_BUTTON -> suggestionText
         MORE_SUGGESTIONS_HINT, SUGGESTED_WORD, SUGGESTION_TYPED_WORD, SUGGESTION_VALID_WORD -> adjustedSuggestionText
-        ACTION_KEY_ICON -> Color.WHITE
+        ACTION_KEY_ICON -> if (isBrightColor(accent)) keyText else Color.WHITE
     }
 
     override fun setColor(drawable: Drawable, color: ColorType) {
@@ -545,8 +532,7 @@ class DefaultColors (
         if (view.background == null)
             view.setBackgroundColor(Color.WHITE) // set white to make the color filters work
         when (color) {
-            KEY_PREVIEW_BACKGROUND, POPUP_KEYS_BACKGROUND -> view.background.colorFilter =
-                if (noxIos) colorFilter(keyBackground) else adjustedBackgroundFilter
+            KEY_PREVIEW_BACKGROUND, POPUP_KEYS_BACKGROUND -> view.background.colorFilter = adjustedBackgroundFilter
             FUNCTIONAL_KEY_BACKGROUND, KEY_BACKGROUND, MORE_SUGGESTIONS_WORD_BACKGROUND, SPACE_BAR_BACKGROUND, STRIP_BACKGROUND, CLIPBOARD_SUGGESTION_BACKGROUND -> setColor(view.background, color)
             ONE_HANDED_MODE_BUTTON -> setColor(view.background, if (keyboardBackground == null) MAIN_BACKGROUND else STRIP_BACKGROUND)
             MORE_SUGGESTIONS_BACKGROUND -> view.background.colorFilter = backgroundFilter

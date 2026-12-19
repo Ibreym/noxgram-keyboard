@@ -16,6 +16,13 @@ import java.util.Locale
  * определение тёмной темы клавиатуры, цвета iOS.
  */
 object NoxIos {
+    /** iOS-оформление включено (стиль Rounded) */
+    fun enabled(): Boolean = try {
+        Settings.getValues().mColors.themeStyle == helium314.keyboard.keyboard.KeyboardTheme.STYLE_ROUNDED
+    } catch (e: Exception) {
+        false
+    }
+
     // --- цвета iOS ---
     const val BLUE_LIGHT = 0xFF007AFF.toInt()
     const val BLUE_DARK = 0xFF0A84FF.toInt()
@@ -51,7 +58,7 @@ object NoxIos {
 
     private val texts: Map<String, Array<String>> = mapOf(
         //          SPACE          RETURN    GO          SEARCH     SEND        NEXT      DONE       PREVIOUS   EMOJI_SEARCH
-        "ru" to arrayOf("пробел", "ввод", "перейти", "найти", "отправить", "далее", "готово", "назад", "Поиск эмодзи"),
+        "ru" to arrayOf("пробел", "ввод", "перейти", "найти", "отпр.", "далее", "готово", "назад", "Поиск эмодзи"),
         "uk" to arrayOf("пробіл", "ввід", "перейти", "шукати", "надіслати", "далі", "готово", "назад", "Пошук емодзі"),
         "be" to arrayOf("прабел", "увод", "перайсці", "шукаць", "адправіць", "далей", "гатова", "назад", "Пошук эмодзі"),
         "kk" to arrayOf("бос орын", "енгізу", "өту", "іздеу", "жіберу", "келесі", "дайын", "артқа", "Эмодзи іздеу"),
@@ -91,15 +98,7 @@ object NoxIos {
             EditorInfo.IME_ACTION_PREVIOUS -> Text.PREVIOUS
             else -> Text.RETURN
         }, locale
-    )
-
-    /** На iPhone клавиша действия синяя для «перейти / найти / отправить / готово», серая для «ввод» и «далее». */
-    @JvmStatic
-    fun isBlueAction(imeAction: Int): Boolean = when (imeAction) {
-        EditorInfo.IME_ACTION_GO, EditorInfo.IME_ACTION_SEARCH, EditorInfo.IME_ACTION_SEND,
-        EditorInfo.IME_ACTION_DONE -> true
-        else -> false
-    }
+    ).replaceFirstChar { it.titlecase(locale ?: Locale.getDefault()) }
 
     /** Поиск LatinIME вверх по цепочке контекстов. */
     @JvmStatic

@@ -22,10 +22,9 @@ object KeyboardTypeface {
     private var emojiTypefaceLoaded = false
 
     private fun loadCustomTypeface(context: Context): Typeface? {
-        val file = Settings.getCustomFontFile(context)
-        if (file.exists()) runCatching { Typeface.createFromFile(file) }.getOrNull()?.let { return it }
-        // Noxgram: по умолчанию Inter — свободный шрифт, близкий к SF Pro на iPhone
-        return runCatching { androidx.core.content.res.ResourcesCompat.getFont(context, helium314.keyboard.latin.R.font.nox_inter_regular) }.getOrNull()
+        return runCatching {
+            Typeface.createFromFile(Settings.getCustomFontFile(context))
+        }.getOrNull()
     }
 
     private fun loadCustomEmojiTypeface(context: Context): Typeface? {

@@ -434,9 +434,7 @@ public class KeyboardView extends View {
                 else if (this instanceof EmojiPageKeyboardView)
                     paint.setColor(mColors.get(ColorType.EMOJI_KEY_TEXT));
                 else if (this instanceof PopupKeysKeyboardView)
-                    // Noxgram: белый текст на синей подсветке выбранного символа
-                    paint.setColor(key.isPressed() && KeyboardTheme.STYLE_ROUNDED.equals(mColors.getThemeStyle())
-                            ? Color.WHITE : mColors.get(ColorType.POPUP_KEY_TEXT));
+                    paint.setColor(mColors.get(ColorType.POPUP_KEY_TEXT));
                 else
                     paint.setColor(key.selectTextColor(params));
                 // Set a drop shadow for the text if the shadow radius is positive value.
