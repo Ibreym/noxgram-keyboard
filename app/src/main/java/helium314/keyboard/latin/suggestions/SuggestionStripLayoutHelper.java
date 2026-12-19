@@ -189,6 +189,11 @@ final class SuggestionStripLayoutHelper {
             return null;
         }
         String word = suggestedWords.getLabel(indexInSuggestedWords);
+        if (helium314.keyboard.nox.NoxSuggestions.enabled()
+                && indexInSuggestedWords == SuggestedWords.INDEX_OF_TYPED_WORD
+                && suggestedWords.getInputStyle() == InputStyle.TYPING
+                && suggestedWords.getInfo(indexInSuggestedWords).isKindOf(SuggestedWordInfo.KIND_TYPED))
+            word = helium314.keyboard.nox.NoxSuggestions.quote(word);
         // TODO: don't use the index to decide whether this is the auto-correction/typed word, as
         // this is brittle
         boolean isAutoCorrection = suggestedWords.getWillAutoCorrect()
@@ -222,6 +227,9 @@ final class SuggestionStripLayoutHelper {
         SettingsValues settingsValues = Settings.getValues();
         boolean shouldOmitTypedWord = shouldOmitTypedWord(suggestedWords.getInputStyle(),
                 settingsValues.mGestureFloatingPreviewTextEnabled, true);
+        // Noxgram: как на iPhone — введённое слово видно слева в кавычках, автозамена по центру
+        if (helium314.keyboard.nox.NoxSuggestions.enabled() && suggestedWords.getInputStyle() == InputStyle.TYPING)
+            shouldOmitTypedWord = false;
         return getPositionInSuggestionStrip(indexInSuggestedWords, suggestedWords.getWillAutoCorrect(),
                 shouldOmitTypedWord, mCenterPositionInStrip, mTypedWordPositionWhenAutocorrect);
     }
@@ -449,6 +457,7 @@ final class SuggestionStripLayoutHelper {
             final TextView wordView = mWordViews.get(positionInStrip);
             wordView.setText(null);
             wordView.setTag(null);
+            helium314.keyboard.nox.NoxSuggestions.highlight(wordView, false);
             // Make this inactive for touches in {@link #layoutWord(int,int)}.
             if (SuggestionStripView.DEBUG_SUGGESTIONS) {
                 mDebugInfoViews.get(positionInStrip).setText(null);
@@ -470,6 +479,8 @@ final class SuggestionStripLayoutHelper {
             wordView.setText(getStyledSuggestedWord(suggestedWords, indexInSuggestedWords));
             wordView.setTextColor(getSuggestionTextColor(suggestedWords, indexInSuggestedWords));
             KeyboardTypeface.applyToTextView(wordView);
+            helium314.keyboard.nox.NoxSuggestions.highlight(wordView, suggestedWords.getWillAutoCorrect()
+                    && indexInSuggestedWords == SuggestedWords.INDEX_OF_AUTO_CORRECTION);
             if (SuggestionStripView.DEBUG_SUGGESTIONS) {
                 mDebugInfoViews.get(positionInStrip).setText(suggestedWords.getDebugString(indexInSuggestedWords));
             }

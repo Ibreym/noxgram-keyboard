@@ -226,10 +226,10 @@ class KeyboardIconsSet private constructor() {
         } }
 
         private val keyboardIconsRounded by lazy { hashMapOf(
-            NAME_SHIFT_KEY to                   R.drawable.sym_keyboard_shift_rounded,
-            NAME_SHIFT_KEY_SHIFTED to           R.drawable.sym_keyboard_shifted_rounded,
-            NAME_SHIFT_KEY_LOCKED to            R.drawable.sym_keyboard_shift_lock_rounded,
-            NAME_DELETE_KEY to                  R.drawable.sym_keyboard_delete_rounded,
+            NAME_SHIFT_KEY to                   R.drawable.nox_shift,
+            NAME_SHIFT_KEY_SHIFTED to           R.drawable.nox_shifted,
+            NAME_SHIFT_KEY_LOCKED to            R.drawable.nox_shift_lock,
+            NAME_DELETE_KEY to                  R.drawable.nox_delete,
 //            NAME_SPACE_KEY to                   null,
             NAME_ENTER_KEY to                   R.drawable.sym_keyboard_return_rounded,
             NAME_GO_KEY to                      R.drawable.sym_keyboard_go_rounded,
@@ -270,7 +270,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.AUTOCORRECT -> R.drawable.ic_autocorrect_rounded
                     ToolbarKey.CLEAR_CLIPBOARD -> R.drawable.sym_keyboard_clear_clipboard_rounded
                     ToolbarKey.CLOSE_HISTORY -> R.drawable.ic_close_rounded
-                    ToolbarKey.EMOJI -> R.drawable.sym_keyboard_smiley_rounded
+                    ToolbarKey.EMOJI -> R.drawable.nox_e_smile
                     ToolbarKey.LEFT -> R.drawable.ic_dpad_left_rounded
                     ToolbarKey.RIGHT -> R.drawable.ic_dpad_right_rounded
                     ToolbarKey.UP -> R.drawable.ic_dpad_up_rounded

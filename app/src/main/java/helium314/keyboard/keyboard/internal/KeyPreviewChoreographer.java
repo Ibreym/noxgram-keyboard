@@ -90,6 +90,14 @@ public final class KeyPreviewChoreographer {
         int previewWidth = keyPreviewView.getMeasuredWidth();
         int previewHeight = keyPreviewView.getMeasuredHeight();
         int keyDrawWidth = key.getDrawWidth();
+        // Noxgram: капля как на iPhone — превью вырастает из самой клавиши
+        final boolean noxBalloon = helium314.keyboard.keyboard.KeyboardTheme.STYLE_ROUNDED.equals(Settings.getValues().mColors.getThemeStyle());
+        final float noxDp = keyPreviewView.getResources().getDisplayMetrics().density;
+        if (noxBalloon) {
+            final int[] noxSize = helium314.keyboard.nox.NoxBalloonDrawable.previewSize(keyDrawWidth, key.getHeight(), noxDp);
+            previewWidth = noxSize[0];
+            previewHeight = noxSize[1];
+        }
         int originX = CoordinateUtils.x(originCoords);
         // The key preview is horizontally aligned with the center of the visible part of the
         // parent key. If it doesn't fit in this {@link KeyboardView}, it is moved inward to fit and
@@ -106,14 +114,26 @@ public final class KeyPreviewChoreographer {
             keyPreviewPosition = KeyPreviewView.POSITION_MIDDLE;
         }
         boolean hasPopupKeys = (key.getPopupKeys() != null);
-        keyPreviewView.setPreviewBackground(hasPopupKeys, keyPreviewPosition);
         Colors colors = Settings.getValues().mColors;
-        colors.setBackground(keyPreviewView, ColorType.KEY_PREVIEW_BACKGROUND);
-
-        // The key preview is placed vertically above the top edge of the parent key with an
-        // arbitrary offset.
         int previewY = key.getY() - previewHeight + key.getHeight() - mParams.mPreviewOffset
                 + CoordinateUtils.y(originCoords);
+        if (noxBalloon) {
+            final float noxKeyCenter = key.getDrawX() + keyDrawWidth / 2f + originX - previewX;
+            final boolean noxDark = helium314.keyboard.nox.NoxIos.isKeyboardDark(keyPreviewView.getContext());
+            keyPreviewView.setBackground(new helium314.keyboard.nox.NoxBalloonDrawable(
+                    colors.get(ColorType.KEY_BACKGROUND), noxDark ? 0x66000000 : 0x40000000,
+                    keyDrawWidth, key.getHeight(), noxKeyCenter, noxDp));
+            // текст в шапке капли
+            keyPreviewView.setGravity(android.view.Gravity.CENTER);
+            keyPreviewView.setPadding(0, 0, 0, key.getHeight());
+            previewY = key.getY() - previewHeight + key.getHeight() + CoordinateUtils.y(originCoords);
+        } else {
+            if (!(keyPreviewView.getBackground() instanceof android.graphics.drawable.StateListDrawable)
+                    && keyPreviewView.getBackground() instanceof helium314.keyboard.nox.NoxBalloonDrawable)
+                keyPreviewView.setBackgroundResource(mParams.mPreviewBackgroundResId);
+            keyPreviewView.setPreviewBackground(hasPopupKeys, keyPreviewPosition);
+            colors.setBackground(keyPreviewView, ColorType.KEY_PREVIEW_BACKGROUND);
+        }
 
         ViewLayoutUtils.placeViewAt(keyPreviewView, previewX, previewY, previewWidth, previewHeight);
         keyPreviewView.setPivotX(previewWidth / 2.0f);
