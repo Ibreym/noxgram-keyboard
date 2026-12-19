@@ -33,6 +33,7 @@ class SettingsContainer(context: Context) {
     //  show, but change will not do anything because another setting needs to be enabled first -> probably best
     fun filter(searchTerm: String): List<Setting> {
         val term = searchTerm.lowercase()
+        val list = list.filter { it.key !in noxHidden }
         val results = mutableSetOf<Setting>()
         list.forEach { setting -> if (setting.title.lowercase().startsWith(term)) results.add(setting) }
         list.forEach { setting -> if (setting.title.lowercase().split(' ').any { it.startsWith(term) }) results.add(setting) }
@@ -85,3 +86,14 @@ object SettingsWithoutKey {
     const val CUSTOM_FONT = "custom_font"
     const val CUSTOM_EMOJI_FONT = "custom_emoji_font"
 }
+
+/** Noxgram: убранные из настроек пункты (значения по умолчанию остаются) */
+private val noxHidden = setOf(
+    helium314.keyboard.latin.settings.Settings.PREF_SHOW_POPUP_HINTS,
+    helium314.keyboard.latin.settings.Settings.PREF_SHOW_TLD_POPUP_KEYS,
+    helium314.keyboard.latin.settings.Settings.PREF_SHOW_EMOJI_DESCRIPTIONS,
+    helium314.keyboard.latin.settings.Settings.PREF_SHOW_EMOJI_KEY,
+    helium314.keyboard.latin.settings.Settings.PREF_SHOW_DPAD_KEY,
+    helium314.keyboard.latin.settings.Settings.PREF_REMOVE_REDUNDANT_POPUPS,
+    helium314.keyboard.latin.settings.Settings.PREF_CUSTOM_ICON_NAMES,
+)

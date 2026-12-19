@@ -84,7 +84,7 @@ fun SearchSettingsScreen(
                             if (head is Int) PreferenceCategory(stringResource(head))
                             val items = if (head is Int) g.drop(1) else g
                             if (items.isNotEmpty()) Column(Modifier.padding(horizontal = 16.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainer)) {
-                                items.forEach { k -> (k as? String)?.let { kk -> SettingsActivity.settingsContainer[kk]?.Preference() } }
+                                items.forEach { k -> (k as? String)?.let { kk -> androidx.compose.runtime.key(kk) { SettingsActivity.settingsContainer[kk]?.Preference() } } }
                             }
                         }
                     }
@@ -212,7 +212,7 @@ fun <T: Any?> SearchScreen(
                         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
                     ) { innerPadding ->
                         LazyColumn(contentPadding = innerPadding) {
-                            items(items) {
+                            items(items, contentType = { 0 }) {
                                 itemContent(it)
                             }
                         }

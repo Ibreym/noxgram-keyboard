@@ -79,7 +79,7 @@ object Defaults {
     const val PREF_SHOW_LANGUAGE_SWITCH_KEY = true
     const val PREF_LANGUAGE_SWITCH_KEY = "internal"
     const val PREF_SHOW_EMOJI_KEY = true
-    const val PREF_SHOW_DPAD_KEY = true
+    const val PREF_SHOW_DPAD_KEY = false
     const val PREF_VARIABLE_TOOLBAR_DIRECTION = true
     // Noxgram: без готовых пользовательских подтипов (немецкий QWERTY, французский QWERTZ, венгерский QWERTY)
     const val PREF_ADDITIONAL_SUBTYPES = ""

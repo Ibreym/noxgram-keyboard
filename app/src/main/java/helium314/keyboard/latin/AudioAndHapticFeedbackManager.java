@@ -78,7 +78,8 @@ public final class AudioAndHapticFeedbackManager {
         if (mSettingsValues == null || !mSettingsValues.mSoundOn || mAudioManager == null || mDoNotDisturb) {
             return false;
         }
-        return mAudioManager.getRingerMode() == AudioManager.RINGER_MODE_NORMAL;
+        // Noxgram: звук и вибрация независимы — звук молчит только в беззвучном режиме
+        return mAudioManager.getRingerMode() != AudioManager.RINGER_MODE_SILENT;
     }
 
     public void performAudioFeedback(final int code, final HapticEvent hapticEvent) {
