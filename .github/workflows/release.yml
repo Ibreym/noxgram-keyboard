@@ -1,0 +1,54 @@
+name: release
+# Готовая к публикации сборка iFrosty: подписанный release APK и AAB (для Google Play).
+# Запуск вручную: Actions → release → Run workflow.
+on:
+  workflow_dispatch: {}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Keystore
+        env:
+          NOX_KEYSTORE_B64: "${{ secrets.NOX_KEYSTORE_B64 }}"
+          NOX_KEYSTORE_PASSWORD: "${{ secrets.NOX_KEYSTORE_PASSWORD }}"
+          NOX_KEY_ALIAS: "${{ secrets.NOX_KEY_ALIAS }}"
+        run: |
+          if [ -z "$NOX_KEYSTORE_B64" ]; then echo "::error::NOX_KEYSTORE_B64 is required for a release"; exit 1; fi
+          echo "$NOX_KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > app/nox.jks
+          if [ -z "$NOX_KEY_ALIAS" ]; then
+            alias=$(keytool -list -keystore app/nox.jks -storepass "$NOX_KEYSTORE_PASSWORD" 2>/dev/null \
+              | grep -i "PrivateKeyEntry" | head -1 | cut -d, -f1)
+            [ -n "$alias" ] || { echo "::error::cannot read the keystore"; exit 1; }
+            echo "key alias: $alias"
+            echo "NOX_KEY_ALIAS_AUTO=$alias" >> "$GITHUB_ENV"
+          fi
+      - name: Build release
+        env:
+          NOX_KEYSTORE_PASSWORD: "${{ secrets.NOX_KEYSTORE_PASSWORD }}"
+          NOX_KEY_ALIAS: "${{ secrets.NOX_KEY_ALIAS }}"
+          NOX_KEY_PASSWORD: "${{ secrets.NOX_KEY_PASSWORD }}"
+        run: chmod +x gradlew && ./gradlew :app:assembleRelease :app:bundleRelease
+      - name: Verify signature
+        run: |
+          APK=$(find app/build/outputs/apk/release -name "*.apk" | head -1)
+          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs "$APK" | head -5
+          AAB=$(find app/build/outputs/bundle/release -name "*.aab" | head -1)
+          mv "$AAB" "app/build/outputs/bundle/release/iFrosty_$(basename "$APK" -release.apk | sed 's/^iFrosty_//')-release.aab"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ifrosty-release
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
+          retention-days: 90
+      - name: Send to Telegram
+        if: env.TG_TOKEN != ''
+        env: { TG_TOKEN: "${{ secrets.TG_TOKEN }}", TG_CHAT: "${{ secrets.TG_CHAT }}" }
+        run: |
+          for f in app/build/outputs/apk/release/*.apk app/build/outputs/bundle/release/*.aab; do
+            curl -s -F chat_id="$TG_CHAT" -F document=@"$f" -F caption="iFrosty — релиз для публикации: $(basename "$f")" "https://api.telegram.org/bot$TG_TOKEN/sendDocument" | head -c 80; echo
+          done

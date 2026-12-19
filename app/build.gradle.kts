@@ -13,8 +13,8 @@ android {
         applicationId = "com.frosty.keyboard"
         minSdk = 21
         targetSdk = 37
-        versionCode = 4301
-        versionName = "4.3-beta2"
+        versionCode = 4302
+        versionName = "1.0"
         ndk {
             abiFilters.clear()
             abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
@@ -39,6 +39,8 @@ android {
 
     buildTypes {
         release {
+            // iFrosty: релиз подписывается тем же постоянным ключом
+            if (noxKeystore.exists()) signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = false
             isDebuggable = false
