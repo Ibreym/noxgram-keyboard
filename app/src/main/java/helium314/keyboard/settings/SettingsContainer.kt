@@ -96,4 +96,7 @@ private val noxHidden = setOf(
     helium314.keyboard.latin.settings.Settings.PREF_SHOW_DPAD_KEY,
     helium314.keyboard.latin.settings.Settings.PREF_REMOVE_REDUNDANT_POPUPS,
     helium314.keyboard.latin.settings.Settings.PREF_CUSTOM_ICON_NAMES,
+    SettingsWithoutKey.HIDDEN_FEATURES,
+    SettingsWithoutKey.GITHUB_WIKI,
+    SettingsWithoutKey.COMMUNITY_LINKS,
 )

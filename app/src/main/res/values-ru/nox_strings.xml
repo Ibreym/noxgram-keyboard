@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="nox_smart_punctuation">Умная пунктуация</string>
     <string name="nox_smart_punctuation_summary">Кавычки «ёлочки», -- в тире, ... в многоточие</string>
     <string name="nox_text_replacement">Замена текста</string>
@@ -8,4 +8,5 @@
     <string name="nox_ios_sounds_summary">Разные звуки для букв, удаления и служебных клавиш</string>
     <string name="nox_back">Назад</string>
     <string name="nox_choose_two_languages">Выберите два языка или больше, чтобы переключаться между ними</string>
+    <string name="app_slogan" tools:ignore="ExtraTranslation">Клавиатура в стиле iPhone. Основана на HeliBoard (GPL-3.0).</string>
 </resources>
