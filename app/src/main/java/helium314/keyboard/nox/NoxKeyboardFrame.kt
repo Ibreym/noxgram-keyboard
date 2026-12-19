@@ -36,6 +36,9 @@ object NoxKeyboardFrame {
             }
         }
         frame.clipToOutline = true
+        // тонкая светлая кромка по скруглённому верху, как на iPhone
+        if (android.os.Build.VERSION.SDK_INT >= 23)
+            frame.foreground = TopRimDrawable(NoxIos.isKeyboardDark(root.context), root.resources.displayMetrics.density)
 
         val dark = NoxIos.isKeyboardDark(root.context)
         val tint = ColorStateList.valueOf(if (dark) 0xFFFFFFFF.toInt() else 0xFF000000.toInt())
@@ -147,4 +150,32 @@ object NoxKeyboardFrame {
             if (abs(bar.translationY - (target - cur)) > 1) bar.translationY = target - cur
         }
     }
+}
+
+/** Светлая кромка вдоль скруглённого верха клавиатуры, к бокам плавно исчезает. */
+private class TopRimDrawable(dark: Boolean, private val dp: Float) : android.graphics.drawable.Drawable() {
+    private val topColor = if (dark) 0x66FFFFFF else 0xF2FFFFFF.toInt()
+    private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        style = android.graphics.Paint.Style.STROKE
+        strokeWidth = 1.2f * dp
+    }
+    private val path = android.graphics.Path()
+
+    override fun onBoundsChange(bounds: android.graphics.Rect) {
+        val r = 28f * dp
+        val half = paint.strokeWidth / 2
+        path.reset()
+        path.addRoundRect(bounds.left + half, bounds.top + half, bounds.right - half, bounds.bottom + r,
+            r, r, android.graphics.Path.Direction.CW)
+        paint.shader = android.graphics.LinearGradient(0f, bounds.top.toFloat(), 0f, bounds.top + 44 * dp,
+            topColor, topColor and 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP)
+    }
+
+    override fun draw(canvas: android.graphics.Canvas) {
+        canvas.drawPath(path, paint)
+    }
+    override fun setAlpha(alpha: Int) { paint.alpha = alpha }
+    override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) { paint.colorFilter = colorFilter }
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
 }
