@@ -11,4 +11,6 @@
     <string name="app_slogan" tools:ignore="ExtraTranslation">Клавиатура в стиле iPhone. Основана на HeliBoard (GPL-3.0).</string>
     <string name="nox_load_colors_message">Выберите файл с цветами.</string>
     <string name="nox_add_layout_message">Выберите файл раскладки в подходящем формате.</string>
+    <string name="nox_bg_transparency">Прозрачность фона клавиатуры</string>
+    <string name="nox_bg_transparency_summary">0% — сплошной, 100% — полностью прозрачный</string>
 </resources>

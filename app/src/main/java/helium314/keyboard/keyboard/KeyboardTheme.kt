@@ -6,6 +6,7 @@
 package helium314.keyboard.keyboard
 
 import android.content.Context
+import kotlin.math.roundToInt
 import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.Drawable
@@ -144,6 +145,14 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
             return getThemeColors(themeName!!, themeStyle!!, context, prefs, isNight)
         }
 
+        /** Noxgram: прозрачность фона клавиатуры из ползунка (0 — непрозрачный, 1 — полностью прозрачный) */
+        private fun noxBg(color: Int, prefs: SharedPreferences, image: android.graphics.drawable.Drawable?): Int {
+            if (image != null) return color
+            val t = prefs.getFloat(Settings.PREF_NOX_BG_TRANSPARENCY, Defaults.PREF_NOX_BG_TRANSPARENCY).coerceIn(0f, 1f)
+            if (t <= 0f) return color
+            return ((255 * (1f - t)).roundToInt() shl 24) or (color and 0xFFFFFF)
+        }
+
         private fun getThemeColors(themeName: String, themeStyle: String, context: Context, prefs: SharedPreferences, isNight: Boolean): Colors {
             val hasBorders = prefs.getBoolean(Settings.PREF_THEME_KEY_BORDERS, Defaults.PREF_THEME_KEY_BORDERS)
             val backgroundImage = Settings.readUserBackgroundImage(context, isNight)
@@ -158,7 +167,7 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     themeStyle,
                     hasBorders,
                     "#FFFFFF".toColorInt(), // accent: клавиша действия
-                    "#D1D3D9".toColorInt(), // фон, непрозрачный
+                    noxBg("#D1D3D9".toColorInt(), prefs, backgroundImage), // фон (прозрачность — ползунком)
                     "#FFFFFF".toColorInt(), // буквы
                     "#FFFFFF".toColorInt(), // служебные
                     "#FFFFFF".toColorInt(), // пробел
@@ -170,7 +179,7 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     themeStyle,
                     hasBorders,
                     "#3B3B3B".toColorInt(),
-                    "#1C1C1C".toColorInt(), // фон, непрозрачный
+                    noxBg("#1C1C1C".toColorInt(), prefs, backgroundImage), // фон (прозрачность — ползунком)
                     "#3B3B3B".toColorInt(),
                     "#3B3B3B".toColorInt(),
                     "#3B3B3B".toColorInt(),
