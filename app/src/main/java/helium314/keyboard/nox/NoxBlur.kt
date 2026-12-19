@@ -45,10 +45,14 @@ object NoxBlur {
     private fun create(frame: View): Drawable? {
         try {
             val wm = frame.context.getSystemService(WindowManager::class.java)
-            if (wm != null && !wm.isCrossWindowBlurEnabled) return null // выключено системой (энергосбережение и т.п.)
+            if (wm != null && !wm.isCrossWindowBlurEnabled) { // выключено системой (энергосбережение, прошивка)
+                report(frame, "система запретила размытие окон (энергосбережение или ограничение прошивки)")
+                return null
+            }
             HiddenApiBypass.addHiddenApiExemptions("Landroid/view/ViewRootImpl;",
                 "Landroid/view/View;", "Lcom/android/internal/graphics/drawable/BackgroundBlurDrawable;")
             val vri = View::class.java.getDeclaredMethod("getViewRootImpl").invoke(frame) ?: return null
+            Log.i(TAG, "creating blur drawable")
             val d = vri.javaClass.getDeclaredMethod("createBackgroundBlurDrawable").invoke(vri) as Drawable
             val dp = frame.resources.displayMetrics.density
             d.javaClass.getMethod("setBlurRadius", Int::class.javaPrimitiveType).invoke(d, (30 * dp).toInt())
@@ -59,8 +63,19 @@ object NoxBlur {
         } catch (e: Throwable) {
             failed = true
             Log.w(TAG, "blur not available: $e")
+            val c = (e as? java.lang.reflect.InvocationTargetException)?.targetException ?: e
+            report(frame, "прошивка не дала доступ (${c.javaClass.simpleName}: ${c.message})")
             return null
         }
+    }
+
+    private var reported: String? = null
+    /** один раз показываем, почему размытие не включилось */
+    private fun report(frame: View, why: String) {
+        if (reported == why) return
+        reported = why
+        android.widget.Toast.makeText(frame.context.applicationContext, "Размытие не работает: $why",
+            android.widget.Toast.LENGTH_LONG).show()
     }
 
     /** цветовой фильтр темы применяется к слою цвета, а размытию его не передаём (оно его не поддерживает) */
