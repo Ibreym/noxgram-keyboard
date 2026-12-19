@@ -64,7 +64,9 @@ object NoxKeyboardFrame {
             }
         }
         root.findViewById<ImageView>(R.id.nox_mic)?.let { mic ->
-            mic.imageTintList = tint
+            // свои иконки микрофона: отдельно для тёмной и светлой темы
+            mic.imageTintList = null
+            mic.setImageResource(if (dark) R.drawable.nox_mic_dark else R.drawable.nox_mic_light)
             mic.setOnClickListener { v -> sendCode(v, KeyCode.VOICE_INPUT) }
         }
     }
