@@ -23,6 +23,7 @@ jobs:
         env:
           NOX_KEYSTORE_PASSWORD: "${{ secrets.NOX_KEYSTORE_PASSWORD }}"
           NOX_KEY_ALIAS: "${{ secrets.NOX_KEY_ALIAS }}"
+          NOX_KEY_PASSWORD: "${{ secrets.NOX_KEY_PASSWORD }}"
         run: chmod +x gradlew && ./gradlew :app:assembleDebug
       - name: Lint
         continue-on-error: true
