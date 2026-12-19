@@ -152,13 +152,13 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) DynamicColors(context, themeStyle, hasBorders, backgroundImage)
                     else getThemeColors(THEME_LIGHT, themeStyle, context, prefs, isNight)
                 }
-                // Noxgram: светлая тема как на iPhone — светло-серый полупрозрачный фон,
+                // Noxgram: светлая тема как на iPhone — светло-серый непрозрачный фон,
                 // все клавиши (и служебные, и «ввод») белые, текст и значки чёрные
                 THEME_LIGHT -> DefaultColors(
                     themeStyle,
                     hasBorders,
                     "#FFFFFF".toColorInt(), // accent: клавиша действия
-                    "#D9D3D6DC".toColorInt(), // фон
+                    "#D1D3D9".toColorInt(), // фон, непрозрачный
                     "#FFFFFF".toColorInt(), // буквы
                     "#FFFFFF".toColorInt(), // служебные
                     "#FFFFFF".toColorInt(), // пробел
@@ -170,7 +170,7 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     themeStyle,
                     hasBorders,
                     "#3B3B3B".toColorInt(),
-                    "#D91C1C1C".toColorInt(),
+                    "#1C1C1C".toColorInt(), // фон, непрозрачный
                     "#3B3B3B".toColorInt(),
                     "#3B3B3B".toColorInt(),
                     "#3B3B3B".toColorInt(),

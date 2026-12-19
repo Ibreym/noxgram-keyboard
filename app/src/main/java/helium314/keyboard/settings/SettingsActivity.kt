@@ -127,7 +127,7 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
                     else if (showWelcomeWizard) {
                         WelcomeWizard(close = { showWelcomeWizard = false }, finish = this::finish)
                     } else {
-                        SettingsNavHost(onClickBack = { this.finish() })
+                        SettingsNavHost(onClickBack = { this.finish() }, startDestination = intent?.getStringExtra(EXTRA_NOX_SCREEN))
                         if (crashReports.isNotEmpty()) {
                             val ctx = LocalContext.current
                             ConfirmationDialog(
@@ -251,3 +251,6 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
 
 // duplicate of SettingsActivity so we can launch it when the app icon is disabled in Android 9 and older
 class SettingsActivity2 : SettingsActivity()
+
+/** Noxgram: экран, который открыть сразу (например, SettingsDestination.Languages) */
+const val EXTRA_NOX_SCREEN = "nox_screen"

@@ -8,4 +8,5 @@
     <string name="nox_ios_sounds">iPhone-style sounds</string>
     <string name="nox_ios_sounds_summary">Different sounds for letters, delete and modifier keys</string>
     <string name="nox_back">Back</string>
+    <string name="nox_choose_two_languages">Choose two or more languages to switch between them</string>
 </resources>

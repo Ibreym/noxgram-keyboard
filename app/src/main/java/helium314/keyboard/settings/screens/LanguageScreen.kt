@@ -132,7 +132,9 @@ private fun dictsAvailable(locale: Locale, context: Context): Boolean {
 
 // sorting by display name is still slow, even with the cache... but probably good enough
 private fun getSortedSubtypes(context: Context): List<InputMethodSubtype> {
+    // Noxgram: «Стандартная» (без языка) остаётся только как внутренняя запасная раскладка
     val availableSubtypes = SubtypeSettings.getAllAvailableSubtypes()
+        .filter { it.locale().language != SubtypeLocaleUtils.NO_LANGUAGE }
     val availableLocales = availableSubtypes.mapTo(HashSet()) { it.locale() }
     val systemLocales = SubtypeSettings.getSystemLocales().map {
         LocaleUtils.getBestMatch(it, availableLocales) { st -> st }

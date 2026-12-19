@@ -44,7 +44,16 @@ object NoxKeyboardFrame {
 
         root.findViewById<ImageView>(R.id.nox_globe)?.let { globe ->
             globe.imageTintList = tint
-            globe.setOnClickListener { v -> sendCode(v, KeyCode.LANGUAGE_SWITCH) }
+            globe.setOnClickListener { v ->
+                // один язык — переключать нечего: открываем выбор языков и подсказываем
+                val count = try { helium314.keyboard.latin.utils.SubtypeSettings.getEnabledSubtypes(true).size } catch (_: Exception) { 2 }
+                if (count < 2) {
+                    v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                    android.widget.Toast.makeText(v.context.applicationContext, R.string.nox_choose_two_languages,
+                        android.widget.Toast.LENGTH_LONG).show()
+                    NoxIos.ime(v.context)?.launchSettings(helium314.keyboard.settings.SettingsDestination.Languages)
+                } else sendCode(v, KeyCode.LANGUAGE_SWITCH)
+            }
             // как на iPhone: долгое нажатие на глобус — список языков и клавиатур
             globe.setOnLongClickListener { v ->
                 v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
