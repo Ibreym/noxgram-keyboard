@@ -338,7 +338,7 @@ public class KeyboardView extends View {
         final KeyDrawParams params = mKeyDrawParams.mayCloneAndUpdateParams((int) (key.getHeight() * mKeyScaleForText), attr);
         params.mAnimAlpha = Constants.Color.ALPHA_OPAQUE;
 
-        if (!key.isSpacer()) {
+        if (!key.isSpacer() && !(mNoxFlat && !key.isPressed())) {
             final Drawable background = key.selectBackgroundDrawable(
                     mKeyBackground, mFunctionalKeyBackground, mSpacebarBackground, mActionKeyBackground);
             onDrawKeyBackground(key, canvas, background);
@@ -603,6 +603,9 @@ public class KeyboardView extends View {
      * draws the cached buffer.
      * @see #invalidateKey(Key)
      */
+    /** Noxgram: клавиши без фона (нижний ряд эмодзи как на iPhone), фон только при нажатии */
+    public boolean mNoxFlat = false;
+
     /** Noxgram: режим трекпада (удержание пробела) — клавиши без надписей */
     public static boolean sNoxTrackpad = false;
 

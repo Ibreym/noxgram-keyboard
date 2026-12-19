@@ -37,6 +37,8 @@ class NoxEmoji(private val root: ViewGroup) {
         if (bottom.width == 0) return
         val bottomParent = bottom.parent as? ViewGroup ?: return
         done = true
+        // нижний ряд как на iPhone: «АБВ» и ⌫ без подложек
+        (bottom as? helium314.keyboard.keyboard.KeyboardView)?.let { it.mNoxFlat = true; it.invalidate() }
 
         val ctx = root.context
         val dp = ctx.resources.displayMetrics.density
@@ -114,6 +116,20 @@ class NoxEmoji(private val root: ViewGroup) {
     companion object {
         private const val HEADER_TAG = "nox_header"
 
+        /** Выбранная категория: серый кружок под значком, цвет значков одинаковый. */
+        @JvmStatic
+        fun select(old: View?, current: View?) {
+            val colors = helium314.keyboard.latin.settings.Settings.getValues().mColors
+            (old as? android.widget.ImageView)?.let {
+                colors.setColor(it, helium314.keyboard.latin.common.ColorType.EMOJI_CATEGORY)
+                it.background = null
+            }
+            (current as? android.widget.ImageView)?.let {
+                colors.setColor(it, helium314.keyboard.latin.common.ColorType.EMOJI_CATEGORY)
+                it.background = CircleDrawable(if (NoxIos.isKeyboardDark(it.context)) 0x33FFFFFF else 0x1F000000)
+            }
+        }
+
         /** Заголовок категории над первой страницей сетки, прокручивается вместе с ней. */
         @JvmStatic
         fun decorate(rv: RecyclerView, title: String) {
@@ -153,4 +169,18 @@ class NoxEmoji(private val root: ViewGroup) {
             }
         }
     }
+}
+
+/** Кружок по центру области (подсветка выбранной категории эмодзи). */
+private class CircleDrawable(color: Int) : android.graphics.drawable.Drawable() {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
+    override fun draw(canvas: Canvas) {
+        val b = bounds
+        val r = minOf(b.width(), b.height()) * 0.42f
+        canvas.drawCircle(b.exactCenterX(), b.exactCenterY(), r, paint)
+    }
+    override fun setAlpha(alpha: Int) { paint.alpha = alpha }
+    override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) { paint.colorFilter = colorFilter }
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
 }

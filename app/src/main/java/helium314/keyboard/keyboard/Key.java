@@ -830,6 +830,10 @@ public class Key implements Comparable<Key> {
      * state.
      * @see #onReleased()
      */
+    public boolean isPressed() {
+        return mPressed;
+    }
+
     public void onPressed() {
         mPressed = true;
     }

@@ -21,6 +21,11 @@ import kotlin.math.min
 object NoxKeyboardFrame {
     private const val TAG_DONE = "nox"
 
+    /** Высота клавиатуры с буквами и пустое место под нижним рядом клавиш (там стоят глобус и микрофон).
+     *  Эмодзи-панель берёт ту же высоту, чтобы клавиатура не прыгала. */
+    @JvmField var keyboardHeight = 0
+    @JvmField var keyboardBottomGap = 0
+
     @JvmStatic
     fun setup(root: View) {
         val frame = root.findViewById<View>(R.id.main_keyboard_frame) ?: return
@@ -122,6 +127,11 @@ object NoxKeyboardFrame {
                 var maxY = 0
                 for (k in kb.sortedKeys) maxY = max(maxY, k.y + k.height)
                 if (maxY > 0) keysBottom = (a[1] + kv.paddingTop + maxY).toFloat()
+            }
+            val gap = (a[1] + kv.height - keysBottom).toInt().coerceAtLeast(0)
+            if (kv.height != keyboardHeight || gap != keyboardBottomGap) {
+                keyboardHeight = kv.height
+                keyboardBottomGap = gap
             }
             val target = min(keysBottom + 35 * dp, rootBottom - navH - bar.height / 2f)
             val cur = b[1] - bar.translationY + bar.height / 2f

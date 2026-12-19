@@ -230,8 +230,23 @@ public final class EmojiPalettesView extends LinearLayout
         // The main keyboard expands to the entire this {@link KeyboardView}.
         final int width = ResourceUtils.getKeyboardWidth(getContext(), Settings.getValues())
                 + getPaddingLeft() + getPaddingRight();
-        final int height = ResourceUtils.getSecondaryKeyboardHeight(res, Settings.getValues())
+        int height = ResourceUtils.getSecondaryKeyboardHeight(res, Settings.getValues())
                 + getPaddingTop() + getPaddingBottom();
+        // Noxgram: та же высота, что у клавиатуры с буквами; нижний ряд над глобусом и микрофоном
+        final int noxH = helium314.keyboard.nox.NoxKeyboardFrame.keyboardHeight;
+        if (helium314.keyboard.nox.NoxIos.enabled() && noxH > 0) {
+            final int gap = helium314.keyboard.nox.NoxKeyboardFrame.keyboardBottomGap;
+            if (getFitsSystemWindows()) setFitsSystemWindows(false); // отступ снизу задаём сами
+            if (getPaddingBottom() != gap) setPadding(getPaddingLeft(), getPaddingTop(), getPaddingRight(), gap);
+            final LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) mPager.getLayoutParams();
+            if (lp.height != 0 || lp.weight != 1f) {
+                lp.height = 0;
+                lp.weight = 1f;
+                mPager.setLayoutParams(lp);
+            }
+            height = noxH;
+            super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY));
+        }
         mEmojiCategoryPageIndicatorView.mWidth = width;
         setMeasuredDimension(width, height);
     }
@@ -457,10 +472,15 @@ public final class EmojiPalettesView extends LinearLayout
                 View old = mTabStrip.findViewWithTag(oldCategory);
                 View current = mTabStrip.findViewWithTag(category);
 
+                if (helium314.keyboard.nox.NoxIos.enabled()) {
+                    // Noxgram: выбранная категория — серый кружок под значком, как на iPhone
+                    helium314.keyboard.nox.NoxEmoji.select(old, current);
+                } else {
                 if (old instanceof ImageView)
                     Settings.getValues().mColors.setColor((ImageView) old, ColorType.EMOJI_CATEGORY);
                 if (current instanceof ImageView)
                     Settings.getValues().mColors.setColor((ImageView) current, ColorType.EMOJI_CATEGORY_SELECTED);
+                }
             }
         }
     }

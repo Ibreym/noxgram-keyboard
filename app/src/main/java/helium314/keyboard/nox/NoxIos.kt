@@ -17,6 +17,7 @@ import java.util.Locale
  */
 object NoxIos {
     /** iOS-оформление включено (стиль Rounded) */
+    @JvmStatic
     fun enabled(): Boolean = try {
         Settings.getValues().mColors.themeStyle == helium314.keyboard.keyboard.KeyboardTheme.STYLE_ROUNDED
     } catch (e: Exception) {
