@@ -430,7 +430,9 @@ class DefaultColors (
             pressedStripElementBackground = if (isDarkColor(background)) 0x22ffffff // assume background is similar to the background color
                 else 0x11000000
         } else if (hasKeyBorders) {
-            stripBackground = background
+            // Noxgram: полупрозрачный фон уже нарисован под всей клавиатурой; если повторить его
+            // под полосой подсказок, слои складываются и полоса выходит светлее клавиш
+            stripBackground = if (Color.alpha(background) < 255) Color.TRANSPARENT else background
             pressedStripElementBackground = adjustedBackground
         } else {
             stripBackground = adjustedBackground
