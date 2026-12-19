@@ -101,7 +101,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             colors.setBackground(word, ColorType.STRIP_BACKGROUND)
             wordViews.add(word)
             val divider = inflater.inflate(R.layout.suggestion_divider, null)
-            divider.background = android.graphics.drawable.InsetDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.parseColor("#48484A")), 0, (11 * divider.resources.displayMetrics.density).toInt(), 0, (11 * divider.resources.displayMetrics.density).toInt()) // nox divider
+            divider.background = android.graphics.drawable.InsetDrawable(android.graphics.drawable.ColorDrawable(helium314.keyboard.nox.NoxIos.separator(helium314.keyboard.nox.NoxIos.isKeyboardDark(context))), 0, (11 * divider.resources.displayMetrics.density).toInt(), 0, (11 * divider.resources.displayMetrics.density).toInt()) // nox divider
             dividerViews.add(divider)
             val info = TextView(context, null, R.attr.suggestionWordStyle)
             info.setTextColor(colors.get(ColorType.KEY_TEXT))

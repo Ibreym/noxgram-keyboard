@@ -10,8 +10,36 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew && ./gradlew :app:assembleDebug
+      - name: Keystore
+        env: { NOX_KEYSTORE_B64: "${{ secrets.NOX_KEYSTORE_B64 }}" }
+        run: |
+          if [ -n "$NOX_KEYSTORE_B64" ]; then
+            echo "$NOX_KEYSTORE_B64" | base64 -d > app/nox.jks
+            echo "signing with persistent key"
+          else
+            echo "::warning::NOX_KEYSTORE_B64 not set: APK is signed with a random debug key and will not update over the previous one"
+          fi
+      - name: Build
+        env:
+          NOX_KEYSTORE_PASSWORD: "${{ secrets.NOX_KEYSTORE_PASSWORD }}"
+          NOX_KEY_ALIAS: "${{ secrets.NOX_KEY_ALIAS }}"
+        run: chmod +x gradlew && ./gradlew :app:assembleDebug
+      - name: Lint
+        continue-on-error: true
+        run: ./gradlew :app:lintDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noxgram-keyboard-apk
+          path: app/build/outputs/apk/**/*.apk
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
       - name: Send APK
+        if: env.TG_TOKEN != ''
         env: { TG_TOKEN: "${{ secrets.TG_TOKEN }}", TG_CHAT: "${{ secrets.TG_CHAT }}" }
         run: |
           APK=$(find app/build/outputs/apk -name "*.apk" | head -1)

@@ -127,6 +127,8 @@ public final class EmojiPalettesView extends LinearLayout
             holder.mCategoryId = getItemId(position);
             var recyclerView = getRecyclerView(holder.itemView);
             mViews.put(position, recyclerView);
+            helium314.keyboard.nox.NoxEmoji.decorate(recyclerView, mEmojiCategory.getAccessibilityDescription(
+                    EmojiCategory.Category.getEntries().get((int) holder.mCategoryId)));
             recyclerView.setAdapter(new EmojiPalettesAdapter(
                 mEmojiCategory,
                 EmojiCategory.Category.getEntries().get((int) holder.mCategoryId),
@@ -501,70 +503,9 @@ public final class EmojiPalettesView extends LinearLayout
         getViewTreeObserver().addOnGlobalLayoutListener(this::noxIos);
     }
 
-    private boolean noxDone;
-    private android.view.View noxBoxRef;
+    private helium314.keyboard.nox.NoxEmoji mNox;
     private void noxIos() {
-        if (noxBoxRef != null) { final int noxVv = isShown() ? android.view.View.VISIBLE : android.view.View.GONE; if (noxBoxRef.getVisibility() != noxVv) noxBoxRef.setVisibility(noxVv); }
-        if (noxDone || mTabStrip == null || !(mTabStrip.getParent() instanceof android.view.ViewGroup)) return;
-        final android.view.View noxBottom = findViewById(R.id.bottom_row_keyboard);
-        if (noxBottom == null || noxBottom.getWidth() == 0 || !(noxBottom.getParent() instanceof android.view.ViewGroup)) return;
-        noxDone = true;
-        final android.content.Context noxCtx = getContext();
-        final float noxDp = getResources().getDisplayMetrics().density;
-        final boolean noxNight = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
-        final android.view.View noxInd = findViewById(R.id.emoji_category_page_id_view);
-        if (noxInd != null) noxInd.setVisibility(android.view.View.GONE);
-        // верх: поиск вместо вкладок
-        final android.view.ViewGroup noxTop = (android.view.ViewGroup) mTabStrip.getParent();
-        final int noxIdx = noxTop.indexOfChild(mTabStrip);
-        final android.view.ViewGroup.LayoutParams noxTopLp = mTabStrip.getLayoutParams();
-        noxTop.removeView(mTabStrip);
-        if (noxTop instanceof android.widget.HorizontalScrollView) ((android.widget.HorizontalScrollView) noxTop).setFillViewport(true);
-        final android.widget.TextView noxSearch = new android.widget.TextView(noxCtx);
-        noxSearch.setText("Поиск эмодзи");
-        noxSearch.setTextSize(16);
-        noxSearch.setTextColor(noxNight ? 0xFF8E8E93 : 0xFF6C6C70);
-        noxSearch.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        noxSearch.setPadding((int) (12 * noxDp), 0, (int) (12 * noxDp), 0);
-        noxSearch.setCompoundDrawablePadding((int) (8 * noxDp));
-        final android.graphics.drawable.Drawable noxMag = noxCtx.getDrawable(android.R.drawable.ic_menu_search);
-        if (noxMag != null) {
-            final android.graphics.drawable.Drawable noxM = noxMag.mutate();
-            noxM.setTint(noxNight ? 0xFF8E8E93 : 0xFF6C6C70);
-            noxM.setBounds(0, 0, (int) (20 * noxDp), (int) (20 * noxDp));
-            noxSearch.setCompoundDrawables(noxM, null, null, null);
-        }
-        final android.graphics.drawable.GradientDrawable noxBg = new android.graphics.drawable.GradientDrawable();
-        noxBg.setColor(noxNight ? 0xFF3A3A3C : 0xFFFFFFFF);
-        noxBg.setCornerRadius(10 * noxDp);
-        noxSearch.setBackground(noxBg);
-        final android.widget.FrameLayout noxBox = new android.widget.FrameLayout(noxCtx);
-        noxBox.setPadding((int) (8 * noxDp), (int) (4 * noxDp), (int) (8 * noxDp), (int) (4 * noxDp));
-        noxBox.addView(noxSearch, new android.widget.FrameLayout.LayoutParams(-1, -1));
-        noxSearch.setOnClickListener(noxV -> {
-            android.content.Context noxC = getContext();
-            while (noxC instanceof android.content.ContextWrapper && !(noxC instanceof helium314.keyboard.latin.LatinIME))
-                noxC = ((android.content.ContextWrapper) noxC).getBaseContext();
-            if (noxC instanceof helium314.keyboard.latin.LatinIME)
-                ((helium314.keyboard.latin.LatinIME) noxC).onCodeInput(-10050, -1, -1, false);
-        });
-        noxBoxRef = noxBox;
-        noxTop.addView(noxBox, noxIdx, new android.view.ViewGroup.LayoutParams(-1, noxTopLp != null && noxTopLp.height > 0 ? noxTopLp.height : -1));
-        // низ: категории на месте пробела
-        final android.view.ViewGroup noxBp = (android.view.ViewGroup) noxBottom.getParent();
-        final int noxBidx = noxBp.indexOfChild(noxBottom);
-        final android.view.ViewGroup.LayoutParams noxBlp = noxBottom.getLayoutParams();
-        noxBp.removeView(noxBottom);
-        final android.widget.FrameLayout noxFrame = new android.widget.FrameLayout(noxCtx);
-        noxFrame.addView(noxBottom, new android.widget.FrameLayout.LayoutParams(-1, -2));
-        final android.widget.HorizontalScrollView noxHs = new android.widget.HorizontalScrollView(noxCtx);
-        noxHs.setHorizontalScrollBarEnabled(false);
-        noxHs.setBackgroundColor(noxNight ? 0xD91C1C1C : 0xD9D1D3D9);
-        noxHs.addView(mTabStrip, new android.widget.FrameLayout.LayoutParams(-2, -1));
-        final android.widget.FrameLayout.LayoutParams noxHlp = new android.widget.FrameLayout.LayoutParams(-1, -1);
-        noxHlp.leftMargin = (int) (noxBottom.getWidth() * 0.16f);
-        noxHlp.rightMargin = (int) (noxBottom.getWidth() * 0.16f);
-        noxFrame.addView(noxHs, noxHlp);
-        noxBp.addView(noxFrame, noxBidx, noxBlp);
+        if (mNox == null) mNox = new helium314.keyboard.nox.NoxEmoji(this);
+        mNox.onLayout(mTabStrip);
     }
 }

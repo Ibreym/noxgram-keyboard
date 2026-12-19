@@ -22,6 +22,20 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
 
+    // Noxgram: постоянная подпись, чтобы новые APK ставились поверх старых.
+    // CI кладёт keystore из секрета NOX_KEYSTORE_B64 в app/nox.jks (см. .github/workflows/build.yml).
+    val noxKeystore = file("nox.jks")
+    signingConfigs {
+        if (noxKeystore.exists()) {
+            getByName("debug") {
+                storeFile = noxKeystore
+                storePassword = System.getenv("NOX_KEYSTORE_PASSWORD") ?: "noxgram"
+                keyAlias = System.getenv("NOX_KEY_ALIAS") ?: "noxgram"
+                keyPassword = System.getenv("NOX_KEY_PASSWORD") ?: System.getenv("NOX_KEYSTORE_PASSWORD") ?: "noxgram"
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true

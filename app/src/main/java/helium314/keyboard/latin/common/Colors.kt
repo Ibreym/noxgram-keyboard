@@ -448,7 +448,15 @@ class DefaultColors (
         }
 
         adjustedBackgroundFilter = colorFilter(adjustedBackground)
-        if (hasKeyBorders) {
+        if (hasKeyBorders && themeStyle == helium314.keyboard.keyboard.KeyboardTheme.STYLE_ROUNDED) {
+            // Noxgram: нажатия как на iPhone — буквенная клавиша темнеет до цвета служебной,
+            // служебная светлеет до цвета буквенной, пробел — до цвета служебной.
+            backgroundStateList = pressedStateList(brightenOrDarken(background, true), background)
+            keyStateList = pressedStateList(functionalKey, keyBackground)
+            functionalKeyStateList = pressedStateList(keyBackground, functionalKey)
+            actionKeyStateList = pressedStateList(keyBackground, accent)
+            spaceBarStateList = pressedStateList(functionalKey, spaceBar)
+        } else if (hasKeyBorders) {
             backgroundStateList = pressedStateList(brightenOrDarken(background, true), background)
             keyStateList = if (themeStyle == STYLE_HOLO) pressedStateList(keyBackground, keyBackground)
                 else pressedStateList(brightenOrDarken(keyBackground, true), keyBackground)

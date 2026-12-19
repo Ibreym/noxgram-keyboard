@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package helium314.keyboard.nox
+
+import android.content.res.ColorStateList
+import android.graphics.Outline
+import android.view.HapticFeedbackConstants
+import android.view.View
+import android.view.ViewOutlineProvider
+import android.widget.ImageView
+import helium314.keyboard.keyboard.KeyboardView
+import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
+import helium314.keyboard.latin.R
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+
+/**
+ * Рамка клавиатуры в стиле iPhone: скруглённый верх и нижняя панель с глобусом и микрофоном
+ * между клавишами и системной навигацией.
+ */
+object NoxKeyboardFrame {
+    private const val TAG_DONE = "nox"
+
+    @JvmStatic
+    fun setup(root: View) {
+        val frame = root.findViewById<View>(R.id.main_keyboard_frame) ?: return
+        frame.outlineProvider = object : ViewOutlineProvider() {
+            override fun getOutline(v: View, o: Outline) {
+                val r = 28f * v.resources.displayMetrics.density
+                o.setRoundRect(0, 0, v.width, v.height + r.toInt(), r)
+            }
+        }
+        frame.clipToOutline = true
+
+        val dark = NoxIos.isKeyboardDark(root.context)
+        val tint = ColorStateList.valueOf(if (dark) 0xFFFFFFFF.toInt() else 0xFF000000.toInt())
+        val bar = root.findViewById<View>(R.id.nox_bottom_bar)
+        if (bar != null) setupBar(root, bar)
+
+        root.findViewById<ImageView>(R.id.nox_globe)?.let { globe ->
+            globe.imageTintList = tint
+            globe.setOnClickListener { v -> sendCode(v, KeyCode.LANGUAGE_SWITCH) }
+            // как на iPhone: долгое нажатие на глобус — список языков и клавиатур
+            globe.setOnLongClickListener { v ->
+                v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                NoxIos.ime(v.context)?.showInputPickerDialog() ?: false
+            }
+        }
+        root.findViewById<ImageView>(R.id.nox_mic)?.let { mic ->
+            mic.imageTintList = tint
+            mic.setOnClickListener { v -> sendCode(v, KeyCode.VOICE_INPUT) }
+        }
+    }
+
+    private fun sendCode(v: View, code: Int) {
+        val ime = NoxIos.ime(v.context) ?: return
+        v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        ime.onCodeInput(code, -1, -1, false)
+    }
+
+    private fun setupBar(root: View, bar: View) {
+        // переносим нижние отступы (навигация) с родителей на панель
+        var pb = 0
+        var w: View? = bar.parent as? View
+        while (w != null && w !== root.parent) {
+            if (w.paddingBottom > 0) {
+                pb += w.paddingBottom
+                w.setPadding(w.paddingLeft, w.paddingTop, w.paddingRight, 0)
+            }
+            w = w.parent as? View
+        }
+        root.findViewById<View>(R.id.keyboard_view_wrapper)?.let { kw ->
+            if (kw.paddingBottom > 0) {
+                pb += kw.paddingBottom
+                kw.setPadding(kw.paddingLeft, kw.paddingTop, kw.paddingRight, 0)
+            }
+        }
+        if (pb > 0) bar.setPadding(bar.paddingLeft, 0, bar.paddingRight, pb)
+
+        if (bar.tag != null) return
+        bar.tag = TAG_DONE
+        val kv = root.findViewById<View>(R.id.keyboard_view) ?: return
+        root.viewTreeObserver.addOnGlobalLayoutListener {
+            val vis = if (kv.isShown) View.VISIBLE else View.INVISIBLE
+            if (bar.visibility != vis) {
+                bar.visibility = vis
+                return@addOnGlobalLayoutListener
+            }
+            if (bar.height == 0) return@addOnGlobalLayoutListener
+            val a = IntArray(2); val b = IntArray(2); val r = IntArray(2)
+            kv.getLocationInWindow(a); bar.getLocationInWindow(b); root.getLocationInWindow(r)
+            val res = root.resources
+            val rootBottom = (r[1] + root.height).toFloat()
+            val navId = res.getIdentifier("navigation_bar_frame_height", "dimen", "android")
+            val dp = res.displayMetrics.density
+            val navH = if (navId > 0) res.getDimensionPixelSize(navId).toFloat() else 48 * dp
+            var keysBottom = (a[1] + kv.height).toFloat()
+            (kv as? KeyboardView)?.keyboard?.let { kb ->
+                var maxY = 0
+                for (k in kb.sortedKeys) maxY = max(maxY, k.y + k.height)
+                if (maxY > 0) keysBottom = (a[1] + kv.paddingTop + maxY).toFloat()
+            }
+            val target = min(keysBottom + 35 * dp, rootBottom - navH - bar.height / 2f)
+            val cur = b[1] - bar.translationY + bar.height / 2f
+            if (abs(bar.translationY - (target - cur)) > 1) bar.translationY = target - cur
+        }
+    }
+}

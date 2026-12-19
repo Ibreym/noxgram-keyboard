@@ -108,73 +108,7 @@ public final class InputView extends FrameLayout {
 
     private Unit onNextLayout(View v) {
         Settings.getValues().mColors.setBackground(findViewById(R.id.main_keyboard_frame), ColorType.MAIN_BACKGROUND);
-        final View noxFrame = findViewById(R.id.main_keyboard_frame);
-        noxFrame.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override
-            public void getOutline(View v, android.graphics.Outline o) {
-                float r = 28f * v.getResources().getDisplayMetrics().density;
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight() + (int) r, r);
-            }
-        });
-        noxFrame.setClipToOutline(true);
-        final boolean noxNight = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
-        final android.content.res.ColorStateList noxTint = android.content.res.ColorStateList.valueOf(noxNight ? 0xFFFFFFFF : 0xFF000000);
-        final int[] noxIds = { R.id.nox_globe, R.id.nox_mic };
-        final int[] noxCodes = { -227, -233 };
-        final View noxBar = findViewById(R.id.nox_bottom_bar);
-        if (noxBar != null) {
-            int noxPb = 0;
-            for (View noxW = noxBar.getParent() instanceof View ? (View) noxBar.getParent() : null; noxW != null && noxW != this.getParent(); noxW = noxW.getParent() instanceof View ? (View) noxW.getParent() : null) {
-                if (noxW.getPaddingBottom() > 0) { noxPb += noxW.getPaddingBottom(); noxW.setPadding(noxW.getPaddingLeft(), noxW.getPaddingTop(), noxW.getPaddingRight(), 0); }
-            }
-            final View noxKw = findViewById(R.id.keyboard_view_wrapper);
-            if (noxKw != null && noxKw.getPaddingBottom() > 0) { noxPb += noxKw.getPaddingBottom(); noxKw.setPadding(noxKw.getPaddingLeft(), noxKw.getPaddingTop(), noxKw.getPaddingRight(), 0); }
-            if (noxPb > 0) noxBar.setPadding(noxBar.getPaddingLeft(), 0, noxBar.getPaddingRight(), noxPb);
-            if (noxBar.getTag() == null) {
-                noxBar.setTag("nox");
-                final View noxKv = findViewById(R.id.keyboard_view);
-                getViewTreeObserver().addOnGlobalLayoutListener(() -> {
-                    if (noxKv == null) return;
-                    final int noxVis = noxKv.isShown() ? View.VISIBLE : View.INVISIBLE;
-                    if (noxBar.getVisibility() != noxVis) { noxBar.setVisibility(noxVis); return; }
-                    if (noxBar.getHeight() == 0) return;
-                    final int[] noxA = new int[2], noxB = new int[2], noxR = new int[2];
-                    noxKv.getLocationInWindow(noxA); noxBar.getLocationInWindow(noxB); getLocationInWindow(noxR);
-                    final float noxKvBottom = noxA[1] + noxKv.getHeight();
-                    final float noxRootBottom = noxR[1] + getHeight();
-                    final int noxRes = getResources().getIdentifier("navigation_bar_frame_height", "dimen", "android");
-                    final float noxNavH = noxRes > 0 ? getResources().getDimensionPixelSize(noxRes) : 48 * getResources().getDisplayMetrics().density;
-                    float noxKeysBottom = noxKvBottom;
-                    if (noxKv instanceof helium314.keyboard.keyboard.KeyboardView) {
-                        final helium314.keyboard.keyboard.Keyboard noxKb = ((helium314.keyboard.keyboard.KeyboardView) noxKv).getKeyboard();
-                        if (noxKb != null) {
-                            int noxMax = 0;
-                            for (helium314.keyboard.keyboard.Key noxK : noxKb.getSortedKeys()) noxMax = Math.max(noxMax, noxK.getY() + noxK.getHeight());
-                            if (noxMax > 0) noxKeysBottom = noxA[1] + noxKv.getPaddingTop() + noxMax;
-                        }
-                    }
-                    final float noxDp = getResources().getDisplayMetrics().density;
-                    final float noxTarget = Math.min(noxKeysBottom + 35 * noxDp, noxRootBottom - noxNavH - noxBar.getHeight() / 2f);
-                    final float noxCur = noxB[1] - noxBar.getTranslationY() + noxBar.getHeight() / 2f;
-                    if (Math.abs(noxBar.getTranslationY() - (noxTarget - noxCur)) > 1) noxBar.setTranslationY(noxTarget - noxCur);
-                });
-            }
-        }
-        for (int noxI = 0; noxI < 2; noxI++) {
-            final android.widget.ImageView noxBtn = findViewById(noxIds[noxI]);
-            if (noxBtn == null) continue;
-            noxBtn.setImageTintList(noxTint);
-            final int noxCode = noxCodes[noxI];
-            noxBtn.setOnClickListener(noxV -> {
-                android.content.Context noxCtx = getContext();
-                while (noxCtx instanceof android.content.ContextWrapper && !(noxCtx instanceof LatinIME))
-                    noxCtx = ((android.content.ContextWrapper) noxCtx).getBaseContext();
-                if (noxCtx instanceof LatinIME) {
-                    noxV.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
-                    ((LatinIME) noxCtx).onCodeInput(noxCode, -1, -1, false);
-                }
-            });
-        }
+        helium314.keyboard.nox.NoxKeyboardFrame.setup(this); // Noxgram: iOS-рамка и панель глобус/микрофон
 
         // Work around inset application being unreliable
         requestApplyInsets();

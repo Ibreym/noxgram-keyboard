@@ -5,7 +5,6 @@ import helium314.keyboard.keyboard.KeyboardElement
 import helium314.keyboard.keyboard.internal.KeyboardCodesSet
 import helium314.keyboard.keyboard.internal.KeyboardIconsSet
 import helium314.keyboard.keyboard.internal.KeyboardParams
-import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyData.Companion.replaceIconWithLabelIfNoDrawable
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.InputTypeUtils
 import helium314.keyboard.latin.utils.ToolbarKey
@@ -174,22 +173,12 @@ object KeyLabel {
 
     private fun getActionKeyLabel(params: KeyboardParams): String {
         params.mId.internalAction?.let { return it.label }
+        val locale = params.mId.locale
         if (params.mId.isMultiLine && params.mId.element == KeyboardElement.ALPHABET_MANUAL_SHIFTED)
-            return "Ввод"
-        val iconName = when (params.mId.imeAction) {
-            EditorInfo.IME_ACTION_GO               -> return "Перейти"
-            EditorInfo.IME_ACTION_SEARCH           -> return "Найти"
-            EditorInfo.IME_ACTION_SEND             -> return "Отпр."
-            EditorInfo.IME_ACTION_NEXT             -> return "Далее"
-            EditorInfo.IME_ACTION_DONE             -> return "Готово"
-            EditorInfo.IME_ACTION_PREVIOUS         -> return "Назад"
-            InputTypeUtils.IME_ACTION_CUSTOM_LABEL -> params.mId.customActionLabel?.let { return it } ?: "Ввод"
-            else                                   -> return "Ввод"
-        }
-        val replacement = iconName.replaceIconWithLabelIfNoDrawable(params)
-        return if (iconName == replacement) // i.e. icon exists
-            "!icon/$iconName"
-        else
-            replacement
+            return helium314.keyboard.nox.NoxIos.actionLabel(EditorInfo.IME_ACTION_NONE, locale)
+        if (params.mId.imeAction == InputTypeUtils.IME_ACTION_CUSTOM_LABEL)
+            params.mId.customActionLabel?.let { return it }
+        // Noxgram: как на iPhone — слово на языке раскладки вместо значка
+        return helium314.keyboard.nox.NoxIos.actionLabel(params.mId.imeAction, locale)
     }
 }

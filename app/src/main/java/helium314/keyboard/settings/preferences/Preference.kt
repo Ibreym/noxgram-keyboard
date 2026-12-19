@@ -64,11 +64,12 @@ fun Preference(
     @DrawableRes icon: Int? = null,
     value: @Composable (RowScope.() -> Unit)? = null,
 ) {
+    val separatorColor = MaterialTheme.colorScheme.outlineVariant
     Row(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .drawBehind { drawLine(androidx.compose.ui.graphics.Color(0xFF38383A), androidx.compose.ui.geometry.Offset(if (icon != null) 58.dp.toPx() else 16.dp.toPx(), size.height), androidx.compose.ui.geometry.Offset(size.width, size.height), 0.5.dp.toPx()) }
+            .drawBehind { drawLine(separatorColor, androidx.compose.ui.geometry.Offset(if (icon != null) 58.dp.toPx() else 16.dp.toPx(), size.height), androidx.compose.ui.geometry.Offset(size.width, size.height), 0.5.dp.toPx()) }
             .heightIn(min = 48.dp)
             .padding(vertical = 10.dp, horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
