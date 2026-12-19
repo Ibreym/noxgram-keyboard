@@ -15,4 +15,5 @@
     <string name="nox_bg_transparency_summary">0% — сплошной, 100% — полностью прозрачный</string>
     <string name="nox_blur">Размытие за клавиатурой</string>
     <string name="nox_blur_summary">Android 12+. Видно при прозрачном фоне; в режиме энергосбережения система может его отключать</string>
+    <string name="nox_welcome_subtitle">Клавиатура в стиле iPhone для Android</string>
 </resources>

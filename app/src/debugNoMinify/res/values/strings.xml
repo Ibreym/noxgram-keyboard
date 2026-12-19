@@ -3,7 +3,7 @@
     SPDX-License-Identifier: GPL-3.0-only
 -->
 <resources>
-    <string name="english_ime_name" translatable="false">Noxgram Keyboard debug</string>
-    <string name="spell_checker_service_name" translatable="false">Noxgram debug Spell Checker</string>
-    <string name="ime_settings" translatable="false">Noxgram debug Settings</string>
+    <string name="english_ime_name" translatable="false">iFrosty</string>
+    <string name="spell_checker_service_name" translatable="false">iFrosty Spell Checker</string>
+    <string name="ime_settings" translatable="false">iFrosty Settings</string>
 </resources>

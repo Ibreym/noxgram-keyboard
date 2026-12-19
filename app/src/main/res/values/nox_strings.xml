@@ -15,4 +15,5 @@
     <string name="nox_bg_transparency_summary">0% — solid, 100% — fully transparent</string>
     <string name="nox_blur">Blur behind the keyboard</string>
     <string name="nox_blur_summary">Android 12+. Works when the background is transparent; may be off in battery saver</string>
+    <string name="nox_welcome_subtitle">iPhone-style keyboard for Android</string>
 </resources>

@@ -10,7 +10,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "ru.noxgram.keyboard"
+        applicationId = "com.frosty.keyboard"
         minSdk = 21
         targetSdk = 37
         versionCode = 4301
@@ -57,7 +57,7 @@ android {
             // Noxgram: без отладочного режима — в нём экраны на Compose заметно подлагивают при прокрутке
             isDebuggable = false
             isJniDebuggable = false
-            applicationIdSuffix = ".debug"
+            // iFrosty: пакет ровно com.frosty.keyboard (без .debug)
         }
         create("runTests") { // build variant for running tests on CI that skips tests known to fail
             isMinifyEnabled = false
