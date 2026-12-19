@@ -59,4 +59,4 @@ jobs:
         env: { TG_TOKEN: "${{ secrets.TG_TOKEN }}", TG_CHAT: "${{ secrets.TG_CHAT }}" }
         run: |
           APK=$(find app/build/outputs/apk -name "*.apk" | head -1)
-          curl -s -F chat_id="$TG_CHAT" -F document=@"$APK" -F caption="Noxgram Keyboard — ${GITHUB_REF_NAME}: $(git log -1 --pretty=%s)" "https://api.telegram.org/bot$TG_TOKEN/sendDocument" | head -c 80
+          curl -s -F chat_id="$TG_CHAT" -F document=@"$APK" -F caption="iFrosty — ${GITHUB_REF_NAME}: $(git log -1 --pretty=%s)" "https://api.telegram.org/bot$TG_TOKEN/sendDocument" | head -c 80

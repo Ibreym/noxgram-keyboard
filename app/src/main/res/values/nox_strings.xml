@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Noxgram Keyboard: strings for iOS-style features -->
+<!-- iFrosty: strings for iOS-style features -->
 <resources>
     <string name="nox_smart_punctuation">Smart punctuation</string>
     <string name="nox_smart_punctuation_summary">Typographic quotes, -- to em dash, ... to ellipsis</string>
