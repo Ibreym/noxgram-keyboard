@@ -9,4 +9,6 @@
     <string name="nox_back">Назад</string>
     <string name="nox_choose_two_languages">Выберите два языка или больше, чтобы переключаться между ними</string>
     <string name="app_slogan" tools:ignore="ExtraTranslation">Клавиатура в стиле iPhone. Основана на HeliBoard (GPL-3.0).</string>
+    <string name="nox_load_colors_message">Выберите файл с цветами.</string>
+    <string name="nox_add_layout_message">Выберите файл раскладки в подходящем формате.</string>
 </resources>

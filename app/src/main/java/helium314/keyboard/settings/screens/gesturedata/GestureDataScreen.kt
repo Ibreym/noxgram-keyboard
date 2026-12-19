@@ -525,13 +525,6 @@ private fun BottomBar(hasWords: Boolean, onDeleted: () -> Unit) {
                         Modifier.size(30.dp)
                     )
                 }
-                IconButton(onClick = { showLinks = true }) {
-                    Icon(
-                        painterResource(R.drawable.ic_link),
-                        "links",
-                        Modifier.size(30.dp)
-                    )
-                }
             }
         }
     )

@@ -9,4 +9,6 @@
     <string name="nox_ios_sounds_summary">Different sounds for letters, delete and modifier keys</string>
     <string name="nox_back">Back</string>
     <string name="nox_choose_two_languages">Choose two or more languages to switch between them</string>
+    <string name="nox_load_colors_message">Select a file with colors.</string>
+    <string name="nox_add_layout_message">Select a layout file in a compatible format.</string>
 </resources>

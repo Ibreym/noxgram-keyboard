@@ -140,11 +140,7 @@ fun ColorThemePickerDialog(
         ConfirmationDialog(
             onDismissRequest = { showLoadDialog = false },
             title = { Text(stringResource(R.string.load)) },
-            content = {
-                val link = stringResource(R.string.discussion_section_link).withHtmlLink(Links.CUSTOM_COLORS)
-                val text = stringResource(R.string.get_colors_message, link)
-                Text(text.htmlToAnnotated())
-            },
+            content = { Text(stringResource(R.string.nox_load_colors_message)) },
             onConfirmed = {
                 val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE)
