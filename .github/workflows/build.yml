@@ -11,11 +11,26 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
       - name: Keystore
-        env: { NOX_KEYSTORE_B64: "${{ secrets.NOX_KEYSTORE_B64 }}" }
+        env:
+          NOX_KEYSTORE_B64: "${{ secrets.NOX_KEYSTORE_B64 }}"
+          NOX_KEYSTORE_PASSWORD: "${{ secrets.NOX_KEYSTORE_PASSWORD }}"
+          NOX_KEY_ALIAS: "${{ secrets.NOX_KEY_ALIAS }}"
         run: |
           if [ -n "$NOX_KEYSTORE_B64" ]; then
-            echo "$NOX_KEYSTORE_B64" | base64 -d > app/nox.jks
+            echo "$NOX_KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > app/nox.jks
             echo "signing with persistent key"
+            if [ -z "$NOX_KEY_ALIAS" ]; then
+              # alias не задан — берём первый ключ из файла
+              alias=$(keytool -list -keystore app/nox.jks -storepass "$NOX_KEYSTORE_PASSWORD" 2>/dev/null \
+                | grep -i "PrivateKeyEntry" | head -1 | cut -d, -f1)
+              if [ -n "$alias" ]; then
+                echo "key alias: $alias"
+                echo "NOX_KEY_ALIAS_AUTO=$alias" >> "$GITHUB_ENV"
+              else
+                echo "::error::cannot read the keystore: wrong NOX_KEYSTORE_PASSWORD or broken NOX_KEYSTORE_B64"
+                exit 1
+              fi
+            fi
           else
             echo "::warning::NOX_KEYSTORE_B64 not set: APK is signed with a random debug key and will not update over the previous one"
           fi
