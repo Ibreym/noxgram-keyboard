@@ -145,9 +145,7 @@ object NoxKeyboardFrame {
             kv.getLocationInWindow(a); bar.getLocationInWindow(b); root.getLocationInWindow(r)
             val res = root.resources
             val rootBottom = (r[1] + root.height).toFloat()
-            val navId = res.getIdentifier("navigation_bar_frame_height", "dimen", "android")
             val dp = res.displayMetrics.density
-            val navH = if (navId > 0) res.getDimensionPixelSize(navId).toFloat() else 48 * dp
             var keysBottom = (a[1] + kv.height).toFloat()
             (kv as? KeyboardView)?.keyboard?.let { kb ->
                 var maxY = 0
@@ -159,8 +157,13 @@ object NoxKeyboardFrame {
                 keyboardHeight = kv.height
                 keyboardBottomGap = gap
             }
-            val target = min(keysBottom + 35 * dp, rootBottom - navH - bar.height / 2f)
-            val cur = b[1] - bar.translationY + bar.height / 2f
+            // Считаем по центру самих значков, а не всей панели: в панель входит нижний отступ
+            // под системную навигацию (при трёх кнопках он большой, и значки наезжали на нижний ряд).
+            val iconsH = (bar.height - bar.paddingTop - bar.paddingBottom).toFloat()
+            val maxCenter = rootBottom - bar.paddingBottom - iconsH / 2f // ниже — уже зона навигации
+            val target = min(keysBottom + 30 * dp, maxCenter)
+                .coerceAtLeast(keysBottom + iconsH / 2f) // и никогда не заходим на клавиши
+            val cur = b[1] - bar.translationY + bar.paddingTop + iconsH / 2f
             if (abs(bar.translationY - (target - cur)) > 1) bar.translationY = target - cur
         }
     }
