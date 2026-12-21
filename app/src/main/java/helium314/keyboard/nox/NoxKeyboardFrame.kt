@@ -108,7 +108,11 @@ object NoxKeyboardFrame {
 
     private fun sendCode(v: View, code: Int) {
         val ime = NoxIos.ime(v.context) ?: return
-        v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        // звук и отклик — как у обычных клавиш, по настройкам клавиатуры
+        try {
+            helium314.keyboard.latin.AudioAndHapticFeedbackManager.getInstance()
+                .performHapticAndAudioFeedback(code, v, helium314.keyboard.event.HapticEvent.KEY_PRESS)
+        } catch (_: Exception) { v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
         ime.onCodeInput(code, -1, -1, false)
     }
 

@@ -125,11 +125,23 @@ object NoxIos {
         }, locale
     ).replaceFirstChar { it.titlecase(locale ?: Locale.getDefault()) }
 
-    /** Поиск LatinIME вверх по цепочке контекстов. */
+    /** Работающая клавиатура; ставится в LatinIME.onCreate. */
+    private var current: java.lang.ref.WeakReference<LatinIME>? = null
+
+    @JvmStatic
+    fun setIme(ime: LatinIME?) {
+        current = ime?.let { java.lang.ref.WeakReference(it) }
+    }
+
+    /**
+     * Поиск LatinIME вверх по цепочке контекстов, иначе — работающая клавиатура.
+     * На Android 12 и ниже вид клавиатуры создаётся через createDisplayContext(): такой контекст
+     * не ведёт к LatinIME, и глобус, микрофон и поиск эмодзи молча ничего не делали.
+     */
     @JvmStatic
     fun ime(context: Context?): LatinIME? {
         var c = context
         while (c is ContextWrapper && c !is LatinIME) c = c.baseContext
-        return c as? LatinIME
+        return (c as? LatinIME) ?: current?.get()
     }
 }

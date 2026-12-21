@@ -486,6 +486,7 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void onCreate() {
+        helium314.keyboard.nox.NoxIos.setIme(this);
         mSettings.startListener();
         KeyboardIconsSet.Companion.getInstance().loadIcons(this);
         mRichImm = RichInputMethodManager.getInstance();
@@ -614,6 +615,7 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void onDestroy() {
+        if (helium314.keyboard.nox.NoxIos.ime(null) == this) helium314.keyboard.nox.NoxIos.setIme(null);
         mClipboardHistoryManager.onDestroy();
         mDictionaryFacilitator.closeDictionaries();
         mSettings.onDestroy();
@@ -819,6 +821,9 @@ public class LatinIME extends InputMethodService implements
         mGestureConsumer = GestureConsumer.newInstance(editorInfo, mInputLogic.getPrivateCommandPerformer(),
                 mRichImm.getCurrentSubtypeLocale(), mKeyboardSwitcher.getKeyboard());
 
+        // iFrosty: звуковой тракт готов к первому щелчку
+        AudioAndHapticFeedbackManager.getInstance().onKeyboardShown();
+
         // Forward this event to the accessibility utilities, if enabled.
         final AccessibilityUtils accessUtils = AccessibilityUtils.Companion.getInstance();
         if (accessUtils.isTouchExplorationEnabled()) {
@@ -930,6 +935,7 @@ public class LatinIME extends InputMethodService implements
     public void onWindowHidden() {
         super.onWindowHidden();
         Log.i(TAG, "onWindowHidden");
+        AudioAndHapticFeedbackManager.getInstance().onKeyboardHidden();
         closeMainKeyboard();
         clearNavigationBarColor();
     }
@@ -946,6 +952,7 @@ public class LatinIME extends InputMethodService implements
         super.onFinishInputView(finishingInput);
         Log.i(TAG, "onFinishInputView");
         cleanupInternalStateForFinishInput();
+        AudioAndHapticFeedbackManager.getInstance().onKeyboardHidden();
     }
 
     private void cleanupInternalStateForFinishInput() {

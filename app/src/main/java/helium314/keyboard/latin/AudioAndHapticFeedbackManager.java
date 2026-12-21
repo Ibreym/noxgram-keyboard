@@ -133,5 +133,17 @@ public final class AudioAndHapticFeedbackManager {
     public void onRingerModeChanged(boolean doNotDisturb) {
         mDoNotDisturb = doNotDisturb;
         mSoundOn = reevaluateIfSoundIsOn();
+        if (!mSoundOn) onKeyboardHidden();
+    }
+
+    /** iFrosty: клавиатура показана — держим звуковой тракт готовым, чтобы первый щелчок не пропадал */
+    public void onKeyboardShown() {
+        if (mContext == null) return;
+        mSoundOn = reevaluateIfSoundIsOn(); // режим звонка мог смениться, пока клавиатура была скрыта
+        try { helium314.keyboard.nox.NoxSounds.onKeyboardShown(mContext, mSoundOn); } catch (Exception ignored) { }
+    }
+
+    public void onKeyboardHidden() {
+        try { helium314.keyboard.nox.NoxSounds.onKeyboardHidden(); } catch (Exception ignored) { }
     }
 }
