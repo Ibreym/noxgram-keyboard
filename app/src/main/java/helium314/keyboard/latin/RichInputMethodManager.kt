@@ -22,6 +22,7 @@ import helium314.keyboard.latin.utils.SubtypeLocaleUtils
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.getSecondaryLocales
 import helium314.keyboard.latin.utils.locale
+import helium314.keyboard.latin.utils.mainLayoutName
 import helium314.keyboard.latin.utils.prefs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -68,7 +69,17 @@ class RichInputMethodManager private constructor() {
     fun getNextSubtypeInThisIme(onlyCurrentIme: Boolean): InputMethodSubtype? {
         val currentSubtype = currentSubtype.rawSubtype
         val enabledSubtypes = SubtypeSettings.getEnabledSubtypes(true)
-        val currentIndex = enabledSubtypes.indexOf(currentSubtype)
+        var currentIndex = enabledSubtypes.indexOf(currentSubtype)
+        // iFrosty: на некоторых прошивках (напр. ColorOS) система отдаёт текущую раскладку объектом,
+        // который не равен нашему, хотя это тот же язык. Тогда ищем по языку и раскладке,
+        // иначе глобус всё время «переключал» на первый язык, т.е. ничего не происходило.
+        if (currentIndex == -1) {
+            val loc = currentSubtype.locale()
+            val layout = currentSubtype.mainLayoutName()
+            currentIndex = enabledSubtypes.indexOfFirst { it.locale() == loc && it.mainLayoutName() == layout }
+            if (currentIndex == -1) currentIndex = enabledSubtypes.indexOfFirst { it.locale() == loc }
+            if (currentIndex == -1) currentIndex = enabledSubtypes.indexOfFirst { it.locale().language == loc.language }
+        }
         if (currentIndex == -1) {
             Log.w(TAG, "Can't find current subtype in enabled subtypes: subtype=" +
                     SubtypeLocaleUtils.getSubtypeNameForLogging(currentSubtype))

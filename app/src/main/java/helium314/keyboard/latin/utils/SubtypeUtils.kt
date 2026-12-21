@@ -192,6 +192,9 @@ class SubtypeState(private val switchToSubtype: (InputMethodSubtype?) -> Unit) {
         if (oldCurrentSubtypeHasBeenUsed
             && isEnabled(lastActiveSubtype)
             && (currentSubtype != lastActiveSubtype)
+            // iFrosty: тот же язык в другом объекте — это не «другая» раскладка
+            && !(lastActiveSubtype != null && lastActiveSubtype.locale() == currentSubtype.locale()
+                && lastActiveSubtype.mainLayoutName() == currentSubtype.mainLayoutName())
         ) {
             switchToSubtype(lastActiveSubtype)
             return
