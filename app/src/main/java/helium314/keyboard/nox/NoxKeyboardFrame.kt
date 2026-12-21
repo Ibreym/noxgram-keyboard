@@ -94,10 +94,13 @@ object NoxKeyboardFrame {
                 // верхняя полоса (подсказки, вставка из буфера) не нажималась. Тянем её до верха рамки.
                 if (outInsets.touchableInsets == android.inputmethodservice.InputMethodService.Insets.TOUCHABLE_INSETS_REGION) {
                     val b = outInsets.touchableRegion.bounds
-                    if (b.top > loc[1]) {
-                        b.top = loc[1]
-                        outInsets.touchableRegion.set(b)
-                    }
+                    var changed = false
+                    if (b.top > loc[1]) { b.top = loc[1]; changed = true }
+                    // и до самого низа окна: на части телефонов (навигация тремя кнопками) глобус и
+                    // микрофон оказывались ниже расчётной зоны касаний и не нажимались
+                    val bottom = window.decorView.height
+                    if (bottom > b.bottom) { b.bottom = bottom; changed = true }
+                    if (changed) outInsets.touchableRegion.set(b)
                 }
             }
         } catch (_: Exception) { }
