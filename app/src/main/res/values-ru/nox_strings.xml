@@ -20,4 +20,10 @@
     <string name="nox_developer_summary">Пожелания к улучшению</string>
     <string name="nox_updates">Обновления</string>
     <string name="nox_updates_summary">utgram.ru/ifrosty</string>
+    <string name="nox_voice_listening">Говорите…</string>
+    <string name="nox_voice_mic_permission">Разрешите доступ к микрофону для голосового ввода</string>
+    <string name="nox_voice_tap_again">Готово — нажмите микрофон ещё раз</string>
+    <string name="nox_voice_unavailable">Голосовой ввод недоступен: нет службы распознавания речи. Установите приложение Google.</string>
+    <string name="nox_voice_error_network">Нет сети для распознавания речи</string>
+    <string name="nox_voice_error">Не удалось распознать речь (%1$d)</string>
 </resources>

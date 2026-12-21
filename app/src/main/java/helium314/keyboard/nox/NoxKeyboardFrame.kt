@@ -70,7 +70,21 @@ object NoxKeyboardFrame {
             // свои иконки микрофона: отдельно для тёмной и светлой темы
             mic.imageTintList = null
             mic.setImageResource(if (dark) R.drawable.nox_mic_dark else R.drawable.nox_mic_light)
-            mic.setOnClickListener { v -> sendCode(v, KeyCode.VOICE_INPUT) }
+            mic.setOnClickListener { v ->
+                val ime = NoxIos.ime(v.context) ?: return@setOnClickListener
+                // своя диктовка прямо в поле, как на iPhone. Если на телефоне нет службы распознавания
+                // речи — как раньше, переключаемся на «Голосовой ввод Google», если он включён.
+                if (!NoxVoice.isListening && !android.speech.SpeechRecognizer.isRecognitionAvailable(ime)
+                    && (try { helium314.keyboard.latin.RichInputMethodManager.getInstance().isShortcutImeReady } catch (_: Exception) { false })
+                ) sendCode(v, KeyCode.VOICE_INPUT)
+                else {
+                    try {
+                        helium314.keyboard.latin.AudioAndHapticFeedbackManager.getInstance()
+                            .performHapticAndAudioFeedback(KeyCode.VOICE_INPUT, v, helium314.keyboard.event.HapticEvent.KEY_PRESS)
+                    } catch (_: Exception) { }
+                    NoxVoice.toggle(ime, mic)
+                }
+            }
         }
     }
 

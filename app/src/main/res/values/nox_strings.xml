@@ -20,4 +20,10 @@
     <string name="nox_developer_summary">Suggestions for improvement</string>
     <string name="nox_updates">Updates</string>
     <string name="nox_updates_summary">utgram.ru/ifrosty</string>
+    <string name="nox_voice_listening">Listening…</string>
+    <string name="nox_voice_mic_permission">Allow microphone access for voice input</string>
+    <string name="nox_voice_tap_again">Done — tap the microphone again</string>
+    <string name="nox_voice_unavailable">Voice input is unavailable: no speech recognition service. Install the Google app.</string>
+    <string name="nox_voice_error_network">No connection for speech recognition</string>
+    <string name="nox_voice_error">Speech recognition failed (%1$d)</string>
 </resources>

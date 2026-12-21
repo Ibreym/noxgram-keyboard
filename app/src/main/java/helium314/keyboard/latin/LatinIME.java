@@ -936,6 +936,7 @@ public class LatinIME extends InputMethodService implements
         super.onWindowHidden();
         Log.i(TAG, "onWindowHidden");
         AudioAndHapticFeedbackManager.getInstance().onKeyboardHidden();
+        helium314.keyboard.nox.NoxVoice.cancel();
         closeMainKeyboard();
         clearNavigationBarColor();
     }
@@ -953,6 +954,7 @@ public class LatinIME extends InputMethodService implements
         Log.i(TAG, "onFinishInputView");
         cleanupInternalStateForFinishInput();
         AudioAndHapticFeedbackManager.getInstance().onKeyboardHidden();
+        helium314.keyboard.nox.NoxVoice.cancel();
     }
 
     private void cleanupInternalStateForFinishInput() {
@@ -1310,6 +1312,15 @@ public class LatinIME extends InputMethodService implements
         MainKeyboardView mainKeyboardView = mKeyboardSwitcher.getMainKeyboardView();
         if (mainKeyboardView != null)
             mainKeyboardView.showGestureFloatingPreviewText(suggestedWords, dismissGestureFloatingPreviewText);
+    }
+
+    /** iFrosty: распознаваемый текст диктовки в полосе подсказок */
+    public void noxShowVoiceStrip(View view) {
+        if (hasSuggestionStripView()) mSuggestionStripView.setExternalSuggestionView(view, false);
+    }
+
+    public void noxHideVoiceStrip() {
+        if (hasSuggestionStripView()) setNeutralSuggestionStrip();
     }
 
     public boolean hasSuggestionStripView() {
